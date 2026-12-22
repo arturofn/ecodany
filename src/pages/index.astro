@@ -10,6 +10,7 @@ import Icon from '../components/Icon.astro';
 import { company, getWhatsAppUrl } from '../data/company';
 import { services } from '../data/services';
 import { fleetUnits } from '../data/fleet';
+import { withBase } from '../utils/url';
 
 const quickWa = getWhatsAppUrl(
   'Hola Ecodany S.A.C., deseo solicitar una cotización para la gestión integral de residuos.'
@@ -31,7 +32,7 @@ const serviceModes = [
   <!-- 1. EDITORIAL FULL-BLEED HERO -->
   <section class="relative bg-navy-deep overflow-hidden">
     <img
-      src="/images/hero-operations.png"
+      src={withBase('/images/hero-operations.png')}
       alt="Flota operativa de Ecodany S.A.C."
       class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
       width="1600"
@@ -48,7 +49,7 @@ const serviceModes = [
         <!-- Left Hero Copy -->
         <div class="lg:col-span-7">
           <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold tracking-wide text-white mb-6">
-            <img src="/images/brand/icon-green.png" alt="" class="w-4 h-4 object-contain" aria-hidden="true" />
+            <img src={withBase('/images/brand/icon-green.png')} alt="" class="w-4 h-4 object-contain" aria-hidden="true" />
             <span>Gestión Ambiental Corporativa · Perú</span>
           </div>
 
@@ -74,13 +75,13 @@ const serviceModes = [
           </div>
 
           <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-            <a href="/contacto" class="btn-pill btn-pill-primary justify-between sm:justify-center">
+            <a href={withBase('/contacto')} class="btn-pill btn-pill-primary justify-between sm:justify-center">
               <span>Solicitar Cotización</span>
               <span class="btn-pill-icon">
                 <Icon name="arrow-right" class="w-4 h-4" />
               </span>
             </a>
-            <a href="/servicios" class="btn-pill btn-pill-ghost-light justify-between sm:justify-center">
+            <a href={withBase('/servicios')} class="btn-pill btn-pill-ghost-light justify-between sm:justify-center">
               <span>Explorar Servicios</span>
               <span class="btn-pill-icon">
                 <Icon name="arrow-right" class="w-4 h-4" />
@@ -102,7 +103,7 @@ const serviceModes = [
                 </p>
               </div>
               <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-2 shrink-0">
-                <img src="/images/brand/icon-blue.png" alt="" class="w-full h-full object-contain" aria-hidden="true" />
+                <img src={withBase('/images/brand/icon-blue.png')} alt="" class="w-full h-full object-contain" aria-hidden="true" />
               </span>
             </div>
 
@@ -178,7 +179,7 @@ const serviceModes = [
             Desde la segregación y capacitación ambiental hasta la destrucción notarial ante SUNAT y comercialización de residuos reaprovechables.
           </p>
           <div class="pt-2">
-            <a href="/servicios" class="btn-pill btn-pill-dark">
+            <a href={withBase('/servicios')} class="btn-pill btn-pill-dark">
               <span>Ver catálogo completo</span>
               <span class="btn-pill-icon">
                 <Icon name="arrow-right" class="w-4 h-4" />
@@ -245,7 +246,7 @@ const serviceModes = [
 
                   <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                     <a
-                      href={`/servicios/${service.slug}`}
+                      href={withBase(`/servicios/${service.slug}`)}
                       class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover"
                     >
                       <span>Ver detalle del servicio</span>
@@ -254,7 +255,7 @@ const serviceModes = [
                       </span>
                     </a>
                     <a
-                      href={`/contacto?servicio=${service.slug}`}
+                      href={withBase(`/contacto?servicio=${service.slug}`)}
                       class="text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-navy transition-colors"
                     >
                       Cotizar →
@@ -295,13 +296,13 @@ const serviceModes = [
               El valor de los activos disminuye por vencimiento o deterioro. Para que esta desvalorización de bienes sea considerada gasto deducible en el Impuesto a la Renta, deben ser destruidos previa coordinación con <strong class="text-white">SUNAT</strong> y en presencia de un <strong class="text-white">Notario Público</strong>.
             </p>
             <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-              <a href="/servicios/destruccion-notarial-de-activos" class="btn-pill btn-pill-light justify-between sm:justify-center">
+              <a href={withBase('/servicios/destruccion-notarial-de-activos')} class="btn-pill btn-pill-light justify-between sm:justify-center">
                 <span>Conocer el proceso</span>
                 <span class="btn-pill-icon">
                   <Icon name="arrow-right" class="w-4 h-4" />
                 </span>
               </a>
-              <a href="/contacto?servicio=destruccion-notarial-de-activos" class="btn-pill btn-pill-ghost-light justify-between sm:justify-center">
+              <a href={withBase('/contacto?servicio=destruccion-notarial-de-activos')} class="btn-pill btn-pill-ghost-light justify-between sm:justify-center">
                 <span>Cotizar servicio</span>
                 <span class="btn-pill-icon">
                   <Icon name="arrow-right" class="w-4 h-4" />
@@ -360,7 +361,7 @@ const serviceModes = [
             Furgones, cisternas, camiones compactadores y remolques listos para cumplir con los requerimientos de su operación.
           </p>
         </div>
-        <a href="/flota" class="btn-pill btn-pill-outline shrink-0">
+        <a href={withBase('/flota')} class="btn-pill btn-pill-outline shrink-0">
           <span>Ver toda la flota</span>
           <span class="btn-pill-icon">
             <Icon name="arrow-right" class="w-4 h-4" />

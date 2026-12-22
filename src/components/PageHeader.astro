@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
 
 export interface BreadcrumbItem {
   label: string;
@@ -35,7 +36,7 @@ const { title, subtitle, eyebrow, breadcrumbs } = Astro.props;
           <li class="inline-flex items-center gap-1.5">
             {idx > 0 && <Icon name="chevron-right" class="w-3.5 h-3.5 text-slate-500" />}
             {crumb.href ? (
-              <a href={crumb.href} class="hover:text-white transition-colors">
+              <a href={withBase(crumb.href)} class="hover:text-white transition-colors">
                 {crumb.label}
               </a>
             ) : (

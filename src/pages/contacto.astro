@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import WhatsAppQuoteForm from '../components/WhatsAppQuoteForm.astro';
 import Icon from '../components/Icon.astro';
 import { company, getWhatsAppUrl } from '../data/company';
+import { withBase } from '../utils/url';
 
 const directWa = getWhatsAppUrl(
   'Hola Ecodany S.A.C., deseo comunicarme con el área comercial para solicitar información.'
@@ -117,7 +118,7 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(company
           </div>
 
           <div class="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-3.5 shadow-xs">
-            <img src="/images/brand/icon-green.png" alt="" class="w-7 h-7 object-contain shrink-0 mt-0.5" aria-hidden="true" />
+            <img src={withBase('/images/brand/icon-green.png')} alt="" class="w-7 h-7 object-contain shrink-0 mt-0.5" aria-hidden="true" />
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong class="text-navy">Atención ágil por WhatsApp:</strong> El formulario prepara su mensaje con los datos de su empresa y servicio requerido para agilizar la cotización formal sin intermediarios.
             </p>

@@ -1,5 +1,6 @@
 ---
 import { clients } from '../data/clients';
+import { withBase } from '../utils/url';
 
 export interface Props {
   compact?: boolean;
@@ -44,7 +45,7 @@ const { compact = false } = Astro.props;
             title={`${client.name} — ${client.sector}`}
           >
             <img
-              src={client.logoSrc}
+              src={withBase(client.logoSrc)}
               alt={`Logo de ${client.name}`}
               class={`w-auto h-auto object-contain ${client.imgClass ?? 'max-h-12 max-w-[145px]'}`}
               loading="eager"
@@ -62,7 +63,7 @@ const { compact = false } = Astro.props;
             title={`${client.name} — ${client.sector}`}
           >
             <img
-              src={client.logoSrc}
+              src={withBase(client.logoSrc)}
               alt=""
               class={`w-auto h-auto object-contain ${client.imgClass ?? 'max-h-12 max-w-[145px]'}`}
               loading="eager"

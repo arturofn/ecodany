@@ -2,6 +2,7 @@
 import { company, getWhatsAppUrl } from '../data/company';
 import { services } from '../data/services';
 import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
 
 const year = new Date().getFullYear();
 const waUrl = getWhatsAppUrl(
@@ -16,9 +17,9 @@ const waUrl = getWhatsAppUrl(
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
       <!-- Brand Column -->
       <div class="lg:col-span-4 space-y-5">
-        <a href="/" class="inline-block bg-white rounded-md px-3.5 py-2 shadow-sm">
+        <a href={withBase('/')} class="inline-block bg-white rounded-md px-3.5 py-2 shadow-sm">
           <img
-            src="/images/brand/logo-horizontal.png"
+            src={withBase('/images/brand/logo-horizontal.png')}
             alt="Ecodany S.A.C."
             class="h-9 w-auto object-contain"
             width="180"
@@ -30,7 +31,7 @@ const waUrl = getWhatsAppUrl(
           comprometida con la normativa nacional, la salud y el desarrollo sostenible.
         </p>
         <div class="flex items-center gap-2 text-xs font-medium text-brand-cyan">
-          <img src="/images/brand/icon-green.png" alt="" class="w-4 h-4 object-contain" aria-hidden="true" />
+          <img src={withBase('/images/brand/icon-green.png')} alt="" class="w-4 h-4 object-contain" aria-hidden="true" />
           <span>Compromiso ambiental y cumplimiento normativo</span>
         </div>
       </div>
@@ -41,11 +42,11 @@ const waUrl = getWhatsAppUrl(
           Empresa
         </h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/" class="hover:text-white transition-colors">Inicio</a></li>
-          <li><a href="/nosotros" class="hover:text-white transition-colors">Nosotros</a></li>
-          <li><a href="/servicios" class="hover:text-white transition-colors">Servicios</a></li>
-          <li><a href="/flota" class="hover:text-white transition-colors">Nuestra Flota</a></li>
-          <li><a href="/contacto" class="hover:text-white transition-colors">Contacto</a></li>
+          <li><a href={withBase('/')} class="hover:text-white transition-colors">Inicio</a></li>
+          <li><a href={withBase('/nosotros')} class="hover:text-white transition-colors">Nosotros</a></li>
+          <li><a href={withBase('/servicios')} class="hover:text-white transition-colors">Servicios</a></li>
+          <li><a href={withBase('/flota')} class="hover:text-white transition-colors">Nuestra Flota</a></li>
+          <li><a href={withBase('/contacto')} class="hover:text-white transition-colors">Contacto</a></li>
         </ul>
       </div>
 
@@ -58,7 +59,7 @@ const waUrl = getWhatsAppUrl(
           {services.map((service) => (
             <li>
               <a
-                href={`/servicios/${service.slug}`}
+                href={withBase(`/servicios/${service.slug}`)}
                 class="hover:text-white transition-colors inline-flex items-start gap-2"
               >
                 <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-green shrink-0" aria-hidden="true"></span>

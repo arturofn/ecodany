@@ -1,6 +1,7 @@
 ---
 import { company, getWhatsAppUrl } from '../data/company';
 import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
 
 export interface Props {
   title?: string;
@@ -42,7 +43,7 @@ const waMessage = serviceName
       </div>
 
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
-        <a href="/contacto" class="btn-pill btn-pill-light justify-between">
+        <a href={withBase('/contacto')} class="btn-pill btn-pill-light justify-between">
           <span>Solicitar Cotización</span>
           <span class="btn-pill-icon">
             <Icon name="arrow-right" class="w-4 h-4" />

@@ -6,6 +6,7 @@ import FaqSection from '../components/FaqSection.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import Icon from '../components/Icon.astro';
 import { services } from '../data/services';
+import { withBase } from '../utils/url';
 ---
 
 <BaseLayout
@@ -86,13 +87,13 @@ import { services } from '../data/services';
             </ul>
 
             <div class="mt-7 pt-5 border-t border-slate-200/80 flex flex-wrap items-center gap-3">
-              <a href={`/servicios/${service.slug}`} class="btn-pill btn-pill-primary">
+              <a href={withBase(`/servicios/${service.slug}`)} class="btn-pill btn-pill-primary">
                 <span>Ver detalle</span>
                 <span class="btn-pill-icon">
                   <Icon name="arrow-right" class="w-4 h-4" />
                 </span>
               </a>
-              <a href={`/contacto?servicio=${service.slug}`} class="btn-pill btn-pill-outline">
+              <a href={withBase(`/contacto?servicio=${service.slug}`)} class="btn-pill btn-pill-outline">
                 <span>Cotizar</span>
                 <span class="btn-pill-icon">
                   <Icon name="arrow-right" class="w-4 h-4" />

@@ -1,6 +1,7 @@
 ---
 import type { FleetUnit } from '../data/fleet';
 import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
 
 export interface Props {
   unit: FleetUnit;
@@ -21,7 +22,7 @@ const {
   <!-- Fleet Photo -->
   <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
     <img
-      src={unit.image}
+      src={withBase(unit.image)}
       alt={unit.imageAlt}
       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       width="800"
@@ -79,7 +80,7 @@ const {
 
     <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between gap-3">
       <a
-        href={ctaHref}
+        href={withBase(ctaHref)}
         class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover transition-colors"
       >
         <span>{ctaLabel}</span>

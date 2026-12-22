@@ -5,6 +5,7 @@ import CtaBanner from '../../components/CtaBanner.astro';
 import Icon from '../../components/Icon.astro';
 import { services, type ServiceItem } from '../../data/services';
 import { company, getWhatsAppUrl } from '../../data/company';
+import { withBase } from '../../utils/url';
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -108,7 +109,7 @@ const serviceWaUrl = getWhatsAppUrl(
                 </p>
               </div>
               <a
-                href="/flota"
+                href={withBase('/flota')}
                 class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover"
               >
                 <span>Ver unidades disponibles</span>
@@ -150,7 +151,7 @@ const serviceWaUrl = getWhatsAppUrl(
               </p>
               <div class="space-y-2.5 pt-2">
                 <a
-                  href={`/contacto?servicio=${service.slug}`}
+                  href={withBase(`/contacto?servicio=${service.slug}`)}
                   class="btn-pill btn-pill-primary w-full justify-between"
                 >
                   <span>Formulario de cotización</span>
@@ -189,7 +190,7 @@ const serviceWaUrl = getWhatsAppUrl(
               {otherServices.map((other) => (
                 <li>
                   <a
-                    href={`/servicios/${other.slug}`}
+                    href={withBase(`/servicios/${other.slug}`)}
                     class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm text-slate-700 hover:bg-white hover:text-brand-blue hover:shadow-xs transition-all"
                   >
                     <span class="flex items-center gap-2.5 font-medium">

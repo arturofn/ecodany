@@ -2,6 +2,7 @@
 import { faqs } from '../data/faq';
 import { company, getWhatsAppUrl } from '../data/company';
 import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
 
 const waUrl = getWhatsAppUrl(
   'Hola Ecodany S.A.C., tengo una consulta sobre sus servicios de gestión de residuos.'
@@ -30,7 +31,7 @@ const waUrl = getWhatsAppUrl(
         <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
           <div class="bg-navy px-6 py-4 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <img src="/images/brand/icon-green.png" alt="" class="w-6 h-6 object-contain shrink-0" aria-hidden="true" />
+              <img src={withBase('/images/brand/icon-green.png')} alt="" class="w-6 h-6 object-contain shrink-0" aria-hidden="true" />
               <div>
                 <p class="font-display text-sm font-bold text-white">¿Tiene un caso específico?</p>
                 <p class="text-xs text-slate-300">Atención directa sin intermediarios</p>
@@ -57,7 +58,7 @@ const waUrl = getWhatsAppUrl(
                   <Icon name="arrow-right" class="w-4 h-4" />
                 </span>
               </a>
-              <a href="/contacto" class="btn-pill btn-pill-outline w-full justify-between">
+              <a href={withBase('/contacto')} class="btn-pill btn-pill-outline w-full justify-between">
                 <span>Ir al formulario de cotización</span>
                 <span class="btn-pill-icon">
                   <Icon name="arrow-right" class="w-4 h-4" />
