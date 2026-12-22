@@ -1,0 +1,275 @@
+---
+import { company } from '../data/company';
+import { services } from '../data/services';
+import Icon from './Icon.astro';
+
+export interface Props {
+  defaultServiceSlug?: string;
+}
+
+const { defaultServiceSlug = '' } = Astro.props;
+---
+
+<div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+  <div class="brand-accent-bar h-1 w-full"></div>
+  <div class="p-6 sm:p-8">
+    <div class="mb-6">
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand-blue mb-1.5">
+        Cotización Rápida
+      </p>
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-navy">
+        Envíenos su requerimiento por WhatsApp
+      </h2>
+      <p class="mt-2 text-sm text-slate-600">
+        Complete los datos de su empresa y se abrirá WhatsApp con su solicitud estructurada para atención directa al <strong class="text-navy">{company.phoneDisplay}</strong>.
+      </p>
+    </div>
+
+    <form id="whatsapp-quote-form" class="space-y-4" novalidate>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="q-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+            Nombre completo <span class="text-red-600">*</span>
+          </label>
+          <input
+            id="q-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Ej. Carlos Mendoza"
+            class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+          />
+        </div>
+
+        <div>
+          <label for="q-company" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+            Empresa / Razón Social <span class="text-red-600">*</span>
+          </label>
+          <input
+            id="q-company"
+            name="company"
+            type="text"
+            required
+            autocomplete="organization"
+            placeholder="Ej. Industrias del Sur S.A.C."
+            class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+          />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="q-role" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+            Cargo o RUC <span class="text-slate-400 font-normal normal-case">(opcional)</span>
+          </label>
+          <input
+            id="q-role"
+            name="role"
+            type="text"
+            placeholder="Ej. Jefe SSOMA / 20XXXXXXXXX"
+            class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+          />
+        </div>
+
+        <div>
+          <label for="q-phone" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+            Teléfono / Celular <span class="text-red-600">*</span>
+          </label>
+          <input
+            id="q-phone"
+            name="phone"
+            type="tel"
+            required
+            autocomplete="tel"
+            placeholder="Ej. 987 654 321"
+            class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+          />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="q-email" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+            Correo corporativo <span class="text-slate-400 font-normal normal-case">(opcional)</span>
+          </label>
+          <input
+            id="q-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="contacto@empresa.com.pe"
+            class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+          />
+        </div>
+
+        <div>
+          <label for="q-service" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+            Servicio de interés <span class="text-red-600">*</span>
+          </label>
+          <select
+            id="q-service"
+            name="service"
+            required
+            class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+          >
+            <option value="Consulta general" selected={!defaultServiceSlug}>
+              Consulta general
+            </option>
+            {services.map((service) => (
+              <option
+                value={service.title}
+                data-slug={service.slug}
+                selected={defaultServiceSlug === service.slug}
+              >
+                {service.shortTitle} — {service.category}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="q-details" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+          Detalle del requerimiento <span class="text-red-600">*</span>
+        </label>
+        <textarea
+          id="q-details"
+          name="details"
+          rows="4"
+          required
+          placeholder="Indique tipo de residuo (peligroso / no peligroso), volumen o frecuencia aproximada, distrito y cualquier consideración de ingreso a planta."
+          class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20 resize-y"
+        ></textarea>
+      </div>
+
+      <!-- Inline validation message -->
+      <div
+        id="q-error"
+        role="alert"
+        class="hidden rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      ></div>
+
+      <!-- Success fallback state -->
+      <div
+        id="q-success"
+        class="hidden rounded-md border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm text-emerald-900 space-y-2.5"
+      >
+        <div class="flex items-start gap-2.5">
+          <Icon name="check-circle" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div>
+            <p class="font-semibold">Solicitud lista para enviar por WhatsApp</p>
+            <p class="text-emerald-800 text-xs mt-0.5">
+              Si la ventana de WhatsApp no se abrió automáticamente, haga clic en el botón inferior.
+            </p>
+          </div>
+        </div>
+        <a
+          id="q-fallback-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
+        >
+          <Icon name="whatsapp" class="w-4 h-4" />
+          Abrir WhatsApp nuevamente
+        </a>
+      </div>
+
+      <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <button
+          type="submit"
+          class="btn-pill btn-pill-emerald cursor-pointer justify-between sm:justify-center"
+        >
+          <span class="inline-flex items-center gap-2">
+            <Icon name="whatsapp" class="w-4.5 h-4.5" />
+            Enviar solicitud por WhatsApp
+          </span>
+          <span class="btn-pill-icon">
+            <Icon name="arrow-right" class="w-4 h-4" />
+          </span>
+        </button>
+        <p class="text-xs text-slate-500">
+          Los campos con <span class="text-red-600">*</span> son obligatorios.
+        </p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script define:vars={{ whatsappNumber: company.whatsappNumber }}>
+  const form = document.getElementById('whatsapp-quote-form');
+  const serviceSelect = document.getElementById('q-service');
+  const errorBox = document.getElementById('q-error');
+  const successBox = document.getElementById('q-success');
+  const fallbackLink = document.getElementById('q-fallback-link');
+
+  // Auto-select service from ?servicio= query param
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const servicioParam = params.get('servicio');
+    if (servicioParam && serviceSelect instanceof HTMLSelectElement) {
+      const matchingOption = Array.from(serviceSelect.options).find(
+        (opt) => opt.dataset.slug === servicioParam
+      );
+      if (matchingOption) {
+        serviceSelect.value = matchingOption.value;
+      }
+    }
+  } catch {
+    // Ignore URL parsing issues
+  }
+
+  if (form instanceof HTMLFormElement) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const companyName = String(data.get('company') ?? '').trim();
+      const role = String(data.get('role') ?? '').trim();
+      const phone = String(data.get('phone') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const service = String(data.get('service') ?? 'Consulta general').trim();
+      const details = String(data.get('details') ?? '').trim();
+
+      const missing = [];
+      if (!name) missing.push('Nombre completo');
+      if (!companyName) missing.push('Empresa / Razón Social');
+      if (!phone) missing.push('Teléfono / Celular');
+      if (!details) missing.push('Detalle del requerimiento');
+
+      if (missing.length > 0) {
+        if (errorBox) {
+          errorBox.textContent = `Por favor complete los siguientes campos obligatorios: ${missing.join(', ')}.`;
+          errorBox.classList.remove('hidden');
+        }
+        successBox?.classList.add('hidden');
+        return;
+      }
+
+      errorBox?.classList.add('hidden');
+
+      const lines = [
+        '*Solicitud de Cotización — Web Ecodany S.A.C.*',
+        '',
+        `*Nombre:* ${name}`,
+        `*Empresa:* ${companyName}`,
+        role ? `*Cargo / RUC:* ${role}` : null,
+        `*Teléfono:* ${phone}`,
+        email ? `*Correo:* ${email}` : null,
+        `*Servicio:* ${service}`,
+        `*Detalle:* ${details}`,
+      ].filter((line) => line !== null);
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      if (fallbackLink instanceof HTMLAnchorElement) {
+        fallbackLink.href = url;
+      }
+      successBox?.classList.remove('hidden');
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>

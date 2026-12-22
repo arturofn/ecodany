@@ -1,0 +1,17 @@
+{
+  "name": "ecodany-web",
+  "version": "1.0.0",
+  "description": "Sitio web corporativo de Ecodany S.A.C. — Gestión Integral de Residuos",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

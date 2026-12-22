@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import Icon from '../../components/Icon.astro';
+import { services, type ServiceItem } from '../../data/services';
+import { company, getWhatsAppUrl } from '../../data/company';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const otherServices = services.filter((s) => s.slug !== service.slug);
+
+const serviceWaUrl = getWhatsAppUrl(
+  `Hola Ecodany S.A.C., deseo cotizar el servicio de *${service.title}*. Por favor indíquenme los pasos para recibir una propuesta.`
+);
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.summary}
+  currentPath={`/servicios/${service.slug}`}
+>
+  <PageHeader
+    eyebrow={`Servicio ${service.number} · ${service.category}`}
+    title={service.title}
+    subtitle={service.summary}
+    breadcrumbs={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Servicios', href: '/servicios' },
+      { label: service.shortTitle },
+    ]}
+  />
+
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Main Content (8 cols) -->
+        <div class="lg:col-span-8 space-y-10">
+          <!-- Overview -->
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-brand-blue/10 px-3.5 py-1.5 text-xs font-semibold text-brand-blue mb-4">
+              <Icon name={service.iconName} class="w-4 h-4" />
+              <span>{service.badge}</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy">
+              Descripción del servicio
+            </h2>
+            <p class="mt-4 text-base text-slate-700 leading-relaxed font-medium border-l-4 border-brand-green pl-5 py-3 bg-surface rounded-r-xl">
+              {service.brochureText}
+            </p>
+            <p class="mt-4 text-base text-slate-600 leading-relaxed">
+              {service.extendedContext}
+            </p>
+          </div>
+
+          <!-- Scope Checklist -->
+          <div class="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8">
+            <h3 class="font-display text-xl font-bold text-navy mb-5">
+              Alcance principal
+            </h3>
+            <ul class="space-y-3.5">
+              {service.scopeItems.map((item) => (
+                <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700">
+                  <span class="mt-0.5 flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-brand-green/15 text-brand-green-dark">
+                    <Icon name="check" class="w-3.5 h-3.5" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Ideal For & Fleet -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <div class="flex items-center gap-2.5 text-brand-blue mb-4">
+                <Icon name="building" class="w-5 h-5" />
+                <h3 class="font-display text-base font-bold text-navy">Dirigido a</h3>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-600">
+                {service.idealFor.map((target) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-cyan shrink-0" aria-hidden="true"></span>
+                    <span>{target}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2.5 text-brand-blue mb-4">
+                  <Icon name="truck" class="w-5 h-5" />
+                  <h3 class="font-display text-base font-bold text-navy">Soporte operativo</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {service.unitRecommendation}
+                </p>
+              </div>
+              <a
+                href="/flota"
+                class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover"
+              >
+                <span>Ver unidades disponibles</span>
+                <Icon name="arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Assurance Box -->
+          <div class="rounded-2xl border border-slate-800 bg-navy-deep text-white p-7 flex flex-col sm:flex-row items-start gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-cyan/20 text-brand-cyan">
+              <Icon name="shield" class="w-6 h-6" />
+            </span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">
+                Respaldo técnico y cumplimiento normativo
+              </h3>
+              <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                Todos nuestros servicios son ejecutados por personal capacitado y habilitado, priorizando la salud, la seguridad en las instalaciones del cliente y la protección ambiental conforme a la normativa nacional.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Sidebar (4 cols) -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+          <!-- Quick Quote Card -->
+          <div class="rounded-2xl border border-slate-200 bg-white shadow-md overflow-hidden">
+            <div class="brand-accent-bar h-1 w-full"></div>
+            <div class="p-6 space-y-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-blue">
+                Cotización Directa
+              </p>
+              <h3 class="font-display text-xl font-bold text-navy leading-snug">
+                Solicite una propuesta para {service.shortTitle}
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Envíenos los detalles de su requerimiento y coordine directamente con nuestro equipo comercial.
+              </p>
+              <div class="space-y-2.5 pt-2">
+                <a
+                  href={`/contacto?servicio=${service.slug}`}
+                  class="btn-pill btn-pill-primary w-full justify-between"
+                >
+                  <span>Formulario de cotización</span>
+                  <span class="btn-pill-icon">
+                    <Icon name="arrow-right" class="w-4 h-4" />
+                  </span>
+                </a>
+                <a
+                  href={serviceWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-pill btn-pill-emerald w-full justify-between"
+                >
+                  <span class="inline-flex items-center gap-2">
+                    <Icon name="whatsapp" class="w-4 h-4" />
+                    WhatsApp {company.phoneDisplay}
+                  </span>
+                  <span class="btn-pill-icon">
+                    <Icon name="arrow-right" class="w-4 h-4" />
+                  </span>
+                </a>
+              </div>
+              <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                <p><strong class="text-slate-700">Correo:</strong> {company.email}</p>
+                <p><strong class="text-slate-700">Base:</strong> {company.address}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other Services Nav -->
+          <div class="rounded-2xl border border-slate-200 bg-surface p-5">
+            <h3 class="font-display text-xs font-bold uppercase tracking-[0.16em] text-navy mb-3 px-2">
+              Otros Servicios
+            </h3>
+            <ul class="space-y-1">
+              {otherServices.map((other) => (
+                <li>
+                  <a
+                    href={`/servicios/${other.slug}`}
+                    class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm text-slate-700 hover:bg-white hover:text-brand-blue hover:shadow-xs transition-all"
+                  >
+                    <span class="flex items-center gap-2.5 font-medium">
+                      <span class="text-[11px] font-bold text-slate-400">{other.number}</span>
+                      <span>{other.shortTitle}</span>
+                    </span>
+                    <Icon name="chevron-right" class="w-4 h-4 text-slate-400 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner serviceName={service.title} />
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ValuesAccordion from '../components/ValuesAccordion.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import ClientsSection from '../components/ClientsSection.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { company } from '../data/company';
+---
+
+<BaseLayout
+  title="Nosotros"
+  description="Conozca a Ecodany S.A.C., empresa peruana comprometida con la mejora del medio ambiente a través de la Gestión Integral de Residuos."
+  currentPath="/nosotros"
+>
+  <PageHeader
+    eyebrow="Ecodany S.A.C."
+    title="¿Quiénes Somos?"
+    subtitle="Empresa peruana dedicada a la Gestión Integral de Residuos bajo estricto cumplimiento de la normativa nacional."
+    breadcrumbs={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Nosotros' },
+    ]}
+  />
+
+  <!-- 50/50 About + Interactive Core Values Accordion -->
+  <ValuesAccordion showLink={false} />
+
+  <!-- Corporate Identity Strip -->
+  <section class="py-12 bg-surface border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+        <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+          <img
+            src="/images/brand/logo-vertical.png"
+            alt="Logo vertical Ecodany S.A.C."
+            class="h-24 w-auto object-contain shrink-0 bg-surface rounded-xl p-3 border border-slate-200"
+            width="120"
+            height="120"
+          />
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-1">
+              Identidad Corporativa
+            </p>
+            <h2 class="font-display text-2xl font-bold text-navy">{company.name}</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-xl">
+              {company.tagline} · Base operativa en {company.address}, {company.city}.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-4 py-2 text-xs font-semibold text-emerald-800 shrink-0">
+          <span class="h-2 w-2 rounded-full bg-brand-green"></span>
+          Compromiso Ambiental Activo
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark 4-Step Operational Process & Trust Pillars -->
+  <ProcessSection />
+
+  <!-- Clients Marquee -->
+  <ClientsSection />
+
+  <CtaBanner />
+</BaseLayout>

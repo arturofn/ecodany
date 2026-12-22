@@ -1,0 +1,76 @@
+---
+import { clients } from '../data/clients';
+
+export interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<section class={`${compact ? 'py-12' : 'py-16 lg:py-20'} bg-surface border-y border-slate-200 overflow-hidden`}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-2">
+        Respaldo Corporativo
+      </p>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy">
+        Nuestros clientes satisfechos respaldan nuestro trabajo
+      </h2>
+      <p class="mt-2.5 text-sm sm:text-base text-slate-600">
+        Empresas líderes confían en Ecodany S.A.C. para el manejo responsable de sus residuos y el cumplimiento normativo.
+      </p>
+    </div>
+  </div>
+
+  <!-- Seamless Right-to-Left Marquee -->
+  <div class="marquee-wrapper relative max-w-[1440px] mx-auto overflow-hidden py-2">
+    <!-- Left / Right Fade Masks -->
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-28 bg-gradient-to-r from-surface to-transparent"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-28 bg-gradient-to-l from-surface to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <div class="flex w-max animate-marquee-rtl">
+      <!-- Primary group -->
+      <div class="flex shrink-0 items-center gap-6 pr-6">
+        {clients.map((client) => (
+          <div
+            class="w-52 sm:w-56 h-24 sm:h-28 bg-white border border-slate-200 rounded-xl px-6 py-4 flex items-center justify-center shadow-xs hover:border-brand-blue/40 hover:shadow-md transition-all duration-200"
+            title={`${client.name} — ${client.sector}`}
+          >
+            <img
+              src={client.logoSrc}
+              alt={`Logo de ${client.name}`}
+              class={`w-auto h-auto object-contain ${client.imgClass ?? 'max-h-12 max-w-[145px]'}`}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+
+      <!-- Duplicate group for seamless loop -->
+      <div class="flex shrink-0 items-center gap-6 pr-6" aria-hidden="true">
+        {clients.map((client) => (
+          <div
+            class="w-52 sm:w-56 h-24 sm:h-28 bg-white border border-slate-200 rounded-xl px-6 py-4 flex items-center justify-center shadow-xs hover:border-brand-blue/40 hover:shadow-md transition-all duration-200"
+            title={`${client.name} — ${client.sector}`}
+          >
+            <img
+              src={client.logoSrc}
+              alt=""
+              class={`w-auto h-auto object-contain ${client.imgClass ?? 'max-h-12 max-w-[145px]'}`}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

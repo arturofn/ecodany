@@ -1,0 +1,121 @@
+---
+import { company, getWhatsAppUrl } from '../data/company';
+import { services } from '../data/services';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const waUrl = getWhatsAppUrl(
+  'Hola Ecodany S.A.C., me gustaría solicitar una cotización.'
+);
+---
+
+<footer class="bg-navy text-slate-300 border-t border-slate-800">
+  <div class="brand-accent-bar h-1 w-full"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-5">
+        <a href="/" class="inline-block bg-white rounded-md px-3.5 py-2 shadow-sm">
+          <img
+            src="/images/brand/logo-horizontal.png"
+            alt="Ecodany S.A.C."
+            class="h-9 w-auto object-contain"
+            width="180"
+            height="46"
+          />
+        </a>
+        <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+          Empresa peruana especializada en la Gestión Integral de Residuos sólidos y líquidos,
+          comprometida con la normativa nacional, la salud y el desarrollo sostenible.
+        </p>
+        <div class="flex items-center gap-2 text-xs font-medium text-brand-cyan">
+          <img src="/images/brand/icon-green.png" alt="" class="w-4 h-4 object-contain" aria-hidden="true" />
+          <span>Compromiso ambiental y cumplimiento normativo</span>
+        </div>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="lg:col-span-2">
+        <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          Empresa
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/" class="hover:text-white transition-colors">Inicio</a></li>
+          <li><a href="/nosotros" class="hover:text-white transition-colors">Nosotros</a></li>
+          <li><a href="/servicios" class="hover:text-white transition-colors">Servicios</a></li>
+          <li><a href="/flota" class="hover:text-white transition-colors">Nuestra Flota</a></li>
+          <li><a href="/contacto" class="hover:text-white transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Services Column -->
+      <div class="lg:col-span-3">
+        <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          Servicios
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          {services.map((service) => (
+            <li>
+              <a
+                href={`/servicios/${service.slug}`}
+                class="hover:text-white transition-colors inline-flex items-start gap-2"
+              >
+                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-green shrink-0" aria-hidden="true"></span>
+                <span>{service.shortTitle}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="lg:col-span-3">
+        <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          Contacto Directo
+        </h3>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <Icon name="phone" class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
+            <a href={company.phoneHref} class="hover:text-white transition-colors">
+              {company.phoneDisplay}
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="mail" class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
+            <a href={company.emailHref} class="hover:text-white transition-colors break-all">
+              {company.email}
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="map-pin" class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
+            <span>
+              {company.address}<br />
+              {company.city}
+            </span>
+          </li>
+        </ul>
+        <div class="mt-5">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
+          >
+            <Icon name="whatsapp" class="w-4 h-4" />
+            Cotizar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Bottom Bar -->
+  <div class="border-t border-slate-800/90 bg-navy-deep">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-16 sm:pb-4 sm:pr-64 flex flex-col sm:flex-row items-center sm:justify-start gap-1.5 sm:gap-4 text-xs text-slate-400">
+      <p>© {year} {company.name} Todos los derechos reservados.</p>
+      <span class="hidden sm:inline text-slate-700" aria-hidden="true">|</span>
+      <p>Gestión Integral de Residuos Sólidos y Líquidos · {company.city}</p>
+    </div>
+  </div>
+</footer>

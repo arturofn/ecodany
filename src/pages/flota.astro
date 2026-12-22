@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FleetCard from '../components/FleetCard.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Icon from '../components/Icon.astro';
+import { fleetUnits } from '../data/fleet';
+---
+
+<BaseLayout
+  title="Nuestra Flota"
+  description="Conozca las unidades de Ecodany S.A.C.: furgones cerrados, camiones compactadores, camiones cisterna y remolques para la gestión de residuos."
+  currentPath="/flota"
+>
+  <PageHeader
+    eyebrow="Capacidad Operativa"
+    title="Nuestra Flota"
+    subtitle="Contamos con una amplia flota de unidades con el objetivo de cumplir eficientemente los requerimientos de nuestros clientes."
+    breadcrumbs={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Flota' },
+    ]}
+  />
+
+  <!-- INTRO & UNITS GRID WITH SPEC PILLS -->
+  <section class="py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-blue mb-3">
+          <span class="h-2 w-2 rounded-full bg-brand-green"></span>
+          <span>Unidades Disponibles</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy leading-[1.12]">
+          Furgones, cisternas, compactadores y remolques
+        </h2>
+        <p class="mt-3 text-base text-slate-600 leading-relaxed">
+          Asignamos el tipo de unidad adecuado según la naturaleza, peligrosidad y volumen de sus residuos, garantizando operaciones ordenadas y seguras desde el punto de generación.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {fleetUnits.map((unit) => (
+          <FleetCard
+            unit={unit}
+            showApplications
+            ctaHref="/contacto"
+            ctaLabel="Solicitar disponibilidad de esta unidad"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFETY BAND -->
+  <section class="py-16 bg-surface border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-4 shadow-xs">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
+            <Icon name="users" class="w-5 h-5" />
+          </span>
+          <div>
+            <h3 class="font-display text-base font-bold text-navy">Personal Habilitado</h3>
+            <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+              Operadores debidamente capacitados y habilitados para el ingreso a las instalaciones del cliente.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-4 shadow-xs">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-green/15 text-brand-green-dark">
+            <Icon name="shield" class="w-5 h-5" />
+          </span>
+          <div>
+            <h3 class="font-display text-base font-bold text-navy">Supervisión Profesional</h3>
+            <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+              Control operativo continuo durante la recolección, succión y traslado de residuos.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-4 shadow-xs">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-cyan/15 text-brand-blue">
+            <Icon name="leaf" class="w-5 h-5" />
+          </span>
+          <div>
+            <h3 class="font-display text-base font-bold text-navy">Normativa Ambiental</h3>
+            <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+              Operaciones alineadas con la protección de la salud y el cuidado del medio ambiente.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="¿Requiere asignar una unidad para su operación?"
+    description="Indíquenos el tipo y volumen de residuos para recomendarle la unidad adecuada y enviarle una cotización."
+  />
+</BaseLayout>

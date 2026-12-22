@@ -1,0 +1,21 @@
+---
+import { getWhatsAppUrl } from '../data/company';
+import Icon from './Icon.astro';
+
+const waUrl = getWhatsAppUrl(
+  'Hola Ecodany S.A.C., me comunico desde su web para solicitar información o una cotización.'
+);
+---
+
+<a
+  href={waUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Cotizar por WhatsApp con Ecodany S.A.C."
+  class="group fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-emerald-600 text-white p-3.5 sm:px-5 sm:py-3 shadow-lg shadow-slate-900/20 hover:bg-emerald-500 hover:shadow-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
+>
+  <Icon name="whatsapp" class="w-6 h-6 shrink-0" />
+  <span class="hidden sm:inline text-sm font-semibold tracking-tight">
+    Cotizar por WhatsApp
+  </span>
+</a>
