@@ -9,98 +9,63 @@ const waUrl = getWhatsAppUrl(
 );
 ---
 
-<section class="py-20 lg:py-28 bg-surface border-t border-slate-200 bg-light-grid">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-      <!-- Left Sticky Column (Carrgoflow 50/50 FAQ pattern) -->
+<section class="bg-white section-pad border-t border-border">
+  <div class="container-wide">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
       <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
         <div>
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-blue mb-3">
-            <span class="h-2 w-2 rounded-full bg-brand-green"></span>
-            <span>Preguntas Frecuentes</span>
-          </div>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy leading-[1.12]">
-            Respuestas claras para su operación
+          <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green-dark mb-3">
+            Preguntas Frecuentes
+          </p>
+          <h2 class="font-display text-3xl sm:text-[42px] font-bold text-ink leading-[1.1]">
+            Respuestas Claras para su Operación
           </h2>
-          <p class="mt-4 text-base text-slate-600 leading-relaxed">
-            Resolvemos las principales consultas de áreas de SSOMA, logística y contabilidad sobre nuestros servicios y coordinación comercial.
+          <p class="mt-4 text-base text-ink-muted leading-relaxed">
+            Dudas habituales de áreas de SSOMA, logística y contabilidad sobre nuestros servicios.
           </p>
         </div>
 
-        <!-- Executive Direct Attention Card -->
-        <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-          <div class="bg-navy px-6 py-4 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <img src={withBase('/images/brand/icon-green.png')} alt="" class="w-6 h-6 object-contain shrink-0" aria-hidden="true" />
-              <div>
-                <p class="font-display text-sm font-bold text-white">¿Tiene un caso específico?</p>
-                <p class="text-xs text-slate-300">Atención directa sin intermediarios</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-6 space-y-4">
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Escríbanos con el tipo de residuo, volumen aproximado o requerimiento de destrucción notarial para evaluar su atención.
-            </p>
-            <div class="space-y-2.5">
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-pill btn-pill-emerald w-full justify-between"
-              >
-                <span class="inline-flex items-center gap-2">
-                  <Icon name="whatsapp" class="w-4.5 h-4.5" />
-                  WhatsApp {company.phoneDisplay}
-                </span>
-                <span class="btn-pill-icon">
-                  <Icon name="arrow-right" class="w-4 h-4" />
-                </span>
-              </a>
-              <a href={withBase('/contacto')} class="btn-pill btn-pill-outline w-full justify-between">
-                <span>Ir al formulario de cotización</span>
-                <span class="btn-pill-icon">
-                  <Icon name="arrow-right" class="w-4 h-4" />
-                </span>
-              </a>
-            </div>
-            <p class="pt-3 border-t border-slate-100 text-xs text-slate-500 break-all">
-              <strong class="text-navy">Correo:</strong> {company.email}
-            </p>
+        <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-8 space-y-4">
+          <p class="font-display text-xl font-bold text-white">¿Tiene un caso puntual?</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Escríbanos con el tipo de residuo, volumen estimado o requerimiento notarial SUNAT.
+          </p>
+          <div class="space-y-2.5 pt-2">
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" class="btn-ind btn-ind-green w-full">
+              <Icon name="whatsapp" class="w-4 h-4" />
+              <span>WhatsApp {company.phoneDisplay}</span>
+            </a>
+            <a href={withBase('/contacto')} class="btn-ind btn-ind-ghost-light w-full">
+              <span>Ir al formulario</span>
+            </a>
           </div>
         </div>
       </div>
 
-      <!-- Right Interactive FAQ Accordion (7 items) -->
-      <div class="lg:col-span-7 space-y-3" data-accordion-group="faq">
+      <div class="lg:col-span-7 space-y-3.5" data-accordion-group="faq">
         {faqs.map((faq, idx) => {
           const isOpen = idx === 0;
           return (
             <div
-              class="accordion-item rounded-2xl border border-slate-200 bg-white overflow-hidden transition-all duration-150 data-[open=true]:border-brand-blue/45 data-[open=true]:shadow-md data-[open=true]:border-l-4 data-[open=true]:border-l-brand-blue"
+              class="accordion-item rounded-[10px] border border-border bg-surface overflow-hidden transition-colors data-[open=true]:bg-white data-[open=true]:border-brand-blue/35"
               data-open={isOpen ? 'true' : 'false'}
             >
               <button
                 type="button"
                 aria-expanded={isOpen ? 'true' : 'false'}
-                class="accordion-trigger w-full flex items-start justify-between gap-4 px-5 sm:px-6 py-5 text-left cursor-pointer"
+                class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
               >
-                <div class="flex items-start gap-3.5 min-w-0">
-                  <span class="mt-0.5 text-xs font-bold font-display text-brand-blue bg-brand-blue/10 px-2 py-0.5 rounded shrink-0">
-                    {faq.number}
-                  </span>
-                  <span class="font-display text-base sm:text-[1.0625rem] font-bold text-navy leading-snug">
-                    {faq.question}
-                  </span>
-                </div>
-                <span class="accordion-chevron mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface border border-slate-200 text-slate-600">
-                  <Icon name="chevron-down" class="w-4 h-4" />
+                <span class="font-display text-base sm:text-[17px] font-bold text-ink leading-snug">
+                  {faq.question}
+                </span>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-white border border-border font-display text-lg font-bold text-brand-blue">
+                  <span class="accordion-plus">+</span>
+                  <span class="accordion-minus">−</span>
                 </span>
               </button>
               <div class="accordion-panel">
                 <div>
-                  <p class="px-5 sm:px-6 pb-5 pl-[3.75rem] sm:pl-[4.25rem] text-sm sm:text-[0.9375rem] text-slate-600 leading-relaxed">
+                  <p class="px-6 pb-6 text-[15px] text-ink-muted leading-relaxed border-t border-border pt-4">
                     {faq.answer}
                   </p>
                 </div>

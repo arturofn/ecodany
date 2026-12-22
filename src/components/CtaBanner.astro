@@ -10,8 +10,8 @@ export interface Props {
 }
 
 const {
-  title = '¿Necesita una propuesta formal para la gestión de sus residuos?',
-  description = 'Atendemos requerimientos industriales, corporativos y procesos de destrucción notarial con personal habilitado y flota propia en Lima.',
+  title = '¿Listo para Optimizar la Gestión de sus Residuos?',
+  description = 'Solicite una propuesta formal para residuos sólidos, líquidos, reaprovechables o destrucción notarial ante SUNAT.',
   serviceName,
 } = Astro.props;
 
@@ -20,32 +20,33 @@ const waMessage = serviceName
   : 'Hola Ecodany S.A.C., deseo solicitar una cotización para sus servicios de gestión de residuos.';
 ---
 
-<section class="relative bg-navy-deep overflow-hidden">
-  <div class="absolute inset-0 bg-corporate-grid opacity-70" aria-hidden="true"></div>
-  <div
-    class="absolute -right-24 bottom-0 w-96 h-96 rounded-full bg-brand-blue/25 blur-3xl pointer-events-none"
+<section class="relative bg-navy-deep text-white overflow-hidden">
+  <img
+    src={withBase('/images/hero-operations.png')}
+    alt=""
+    class="absolute inset-0 w-full h-full object-cover object-center opacity-25"
     aria-hidden="true"
-  ></div>
-  <div class="brand-accent-bar h-1 w-full" aria-hidden="true"></div>
+  />
+  <div class="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/85 to-navy/70" aria-hidden="true"></div>
 
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+  <div class="relative container-wide py-20 lg:py-24">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
       <div class="max-w-2xl">
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-cyan mb-2.5">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green mb-3">
           Atención Corporativa
         </p>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white leading-[1.12]">
+        <h2 class="font-display text-3xl sm:text-[44px] font-bold text-white leading-[1.1]">
           {title}
         </h2>
-        <p class="mt-3.5 text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p class="mt-4 text-base text-slate-300 leading-relaxed max-w-xl">
           {description}
         </p>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
-        <a href={withBase('/contacto')} class="btn-pill btn-pill-light justify-between">
+      <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+        <a href={withBase('/contacto')} class="btn-ind btn-ind-green">
           <span>Solicitar Cotización</span>
-          <span class="btn-pill-icon">
+          <span class="btn-arrow">
             <Icon name="arrow-right" class="w-4 h-4" />
           </span>
         </a>
@@ -53,15 +54,10 @@ const waMessage = serviceName
           href={getWhatsAppUrl(waMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-pill btn-pill-emerald justify-between"
+          class="btn-ind btn-ind-ghost-light"
         >
-          <span class="inline-flex items-center gap-2">
-            <Icon name="whatsapp" class="w-4 h-4" />
-            WhatsApp {company.phoneDisplay}
-          </span>
-          <span class="btn-pill-icon">
-            <Icon name="arrow-right" class="w-4 h-4" />
-          </span>
+          <Icon name="whatsapp" class="w-4 h-4" />
+          <span>WhatsApp {company.phoneDisplay}</span>
         </a>
       </div>
     </div>

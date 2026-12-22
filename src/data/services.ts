@@ -19,6 +19,8 @@ export interface ServiceItem {
   scopeItems: string[];
   idealFor: string[];
   iconName: ServiceIcon;
+  image: string;
+  imageAlt: string;
   featured?: boolean;
   unitRecommendation: string;
 }
@@ -51,6 +53,8 @@ export const services: ServiceItem[] = [
       'Empresas del sector minero, consumo masivo y servicios',
     ],
     iconName: 'layers',
+    image: '/images/service-gestion-integral.jpg',
+    imageAlt: 'Ingenieros ambientales supervisando estación de segregación industrial de residuos',
     unitRecommendation: 'Furgones, camiones compactadores y remolques',
   },
   {
@@ -80,6 +84,8 @@ export const services: ServiceItem[] = [
       'Empresas que buscan fortalecer su cultura ambiental',
     ],
     iconName: 'users',
+    image: '/images/service-capacitacion.jpg',
+    imageAlt: 'Especialista ambiental capacitando a equipo operativo industrial en gestión de residuos',
     unitRecommendation: 'Ejecución presencial en planta u oficina / asesoría técnica',
   },
   {
@@ -109,6 +115,8 @@ export const services: ServiceItem[] = [
       'Operaciones corporativas con generación periódica',
     ],
     iconName: 'truck',
+    image: '/images/service-residuos-solidos.jpg',
+    imageAlt: 'Operarios con EPP cargando cilindros y contenedores de residuos sólidos industriales',
     unitRecommendation: 'Camiones compactadores, furgones y remolques',
   },
   {
@@ -138,6 +146,8 @@ export const services: ServiceItem[] = [
       'Estaciones de servicio y patios de maniobras',
     ],
     iconName: 'droplet',
+    image: '/images/service-residuos-liquidos.jpg',
+    imageAlt: 'Operación de succión de residuos líquidos con cisterna industrial bajo supervisión profesional',
     unitRecommendation: 'Camiones cisterna especializados',
   },
   {
@@ -167,6 +177,8 @@ export const services: ServiceItem[] = [
       'Corporaciones que requieren dar de baja inventarios o equipos',
     ],
     iconName: 'scale',
+    image: '/images/service-destruccion-notarial.jpg',
+    imageAlt: 'Verificación notarial y firma de actas para destrucción de activos en almacén',
     featured: true,
     unitRecommendation: 'Furgones cerrados y camiones compactadores',
   },
@@ -197,6 +209,8 @@ export const services: ServiceItem[] = [
       'Operaciones que buscan reducir su disposición final',
     ],
     iconName: 'recycle',
+    image: '/images/service-reaprovechables.jpg',
+    imageAlt: 'Centro de valorización con fardos de cartón, plásticos y materiales reciclables clasificados',
     unitRecommendation: 'Furgones y remolques de carga',
   },
 ];

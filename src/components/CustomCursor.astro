@@ -1,0 +1,158 @@
+---
+// Smooth custom cursor follower (outer thin ring + center Ecodany green dot)
+// Disabled automatically on touch devices and prefers-reduced-motion.
+---
+
+<div
+  id="cursor-ring"
+  class="custom-cursor-ring"
+  aria-hidden="true"
+></div>
+<div
+  id="cursor-dot"
+  class="custom-cursor-dot"
+  aria-hidden="true"
+></div>
+
+<style is:global>
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 9999px;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 220ms ease, width 220ms ease, height 220ms ease, border-color 220ms ease, background-color 220ms ease;
+  }
+
+  .custom-cursor-ring {
+    width: 38px;
+    height: 38px;
+    margin-left: -19px;
+    margin-top: -19px;
+    border: 1px solid rgba(100, 116, 139, 0.5);
+    background-color: transparent;
+  }
+
+  .custom-cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    background-color: #5EA826;
+  }
+
+  .custom-cursor-ring.is-visible,
+  .custom-cursor-dot.is-visible {
+    opacity: 1;
+  }
+
+  .custom-cursor-ring.is-hover {
+    width: 54px;
+    height: 54px;
+    margin-left: -27px;
+    margin-top: -27px;
+    border-color: rgba(94, 168, 38, 0.65);
+    background-color: rgba(94, 168, 38, 0.08);
+  }
+
+  .custom-cursor-dot.is-hover {
+    background-color: #004A99;
+  }
+
+  .custom-cursor-ring.is-down {
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-color: rgba(94, 168, 38, 0.9);
+  }
+
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .custom-cursor-ring,
+    .custom-cursor-dot {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const supportsFinePointer =
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const ring = document.getElementById('cursor-ring');
+  const dot = document.getElementById('cursor-dot');
+
+  if (supportsFinePointer && ring && dot) {
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let dotX = -100;
+    let dotY = -100;
+    let visible = false;
+    let rafId = 0;
+
+    const interactiveSelector = 'a, button, input, select, textarea, [role="button"], label';
+
+    const animate = () => {
+      ringX += (targetX - ringX) * 0.16;
+      ringY += (targetY - ringY) * 0.16;
+      dotX += (targetX - dotX) * 0.65;
+      dotY += (targetY - dotY) * 0.65;
+
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`;
+
+      if (visible) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!visible) {
+          ringX = targetX;
+          ringY = targetY;
+          dotX = targetX;
+          dotY = targetY;
+          visible = true;
+          ring.classList.add('is-visible');
+          dot.classList.add('is-visible');
+          if (!rafId) rafId = requestAnimationFrame(animate);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target instanceof Element ? e.target.closest(interactiveSelector) : null;
+      const hovering = Boolean(target);
+      ring.classList.toggle('is-hover', hovering);
+      dot.classList.toggle('is-hover', hovering);
+    });
+
+    document.addEventListener('mousedown', () => {
+      ring.classList.add('is-down');
+    });
+
+    document.addEventListener('mouseup', () => {
+      ring.classList.remove('is-down');
+    });
+
+    document.documentElement.addEventListener('mouseleave', () => {
+      visible = false;
+      ring.classList.remove('is-visible', 'is-hover', 'is-down');
+      dot.classList.remove('is-visible', 'is-hover');
+    });
+  }
+</script>

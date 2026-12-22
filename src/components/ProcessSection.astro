@@ -1,112 +1,84 @@
 ---
 import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
 
 const steps = [
   {
     number: '01',
-    title: 'Diagnóstico y Cotización',
+    title: 'Solicite su Cotización',
     description:
-      'Recibimos el tipo de residuo, volumen estimado y distrito para preparar una propuesta técnica y comercial clara.',
-    icon: 'file-text',
+      'Indíquenos el tipo de residuo (peligroso o no peligroso), volumen estimado y distrito para evaluar su requerimiento con precisión.',
   },
   {
     number: '02',
-    title: 'Planificación y Flota',
+    title: 'Planificación y Coordinación',
     description:
-      'Asignamos furgón, compactador, cisterna o remolque según la operación y coordinamos el cronograma con su planta.',
-    icon: 'truck',
+      'Definimos la unidad adecuada de nuestra flota propia y coordinamos el cronograma operativo y protocolos de ingreso a su planta.',
   },
   {
     number: '03',
-    title: 'Ejecución Habilitada',
+    title: 'Ejecución por Personal Habilitado',
     description:
-      'Personal capacitado y habilitado ingresa a sus instalaciones y ejecuta la operación bajo supervisión profesional.',
-    icon: 'users',
+      'Nuestro equipo debidamente capacitado realiza la recolección, succión o traslado bajo supervisión profesional continua.',
   },
   {
     number: '04',
     title: 'Cumplimiento y Respaldo',
     description:
-      'Resguardamos la normativa nacional vigente, la salud y el cuidado ambiental en cada etapa del servicio.',
-    icon: 'shield',
+      'Aseguramos el respeto estricto por la normativa nacional vigente, la salud y la protección ambiental en cada servicio.',
   },
-];
-
-const trustPillars = [
-  { label: 'Cumplimiento Normativo Nacional', icon: 'shield' },
-  { label: 'Peligrosos y No Peligrosos', icon: 'layers' },
-  { label: 'Supervisión Profesional', icon: 'award' },
-  { label: 'Flota Especializada Propia', icon: 'truck' },
 ];
 ---
 
-<section class="relative bg-navy-deep text-white py-20 lg:py-28 overflow-hidden">
-  <div class="absolute inset-0 bg-corporate-grid opacity-70" aria-hidden="true"></div>
-  <div
-    class="absolute left-1/2 -translate-x-1/2 -top-32 w-[48rem] h-[22rem] rounded-full bg-brand-blue/25 blur-3xl pointer-events-none"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
-    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
-      <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-cyan mb-3">
-          <span class="h-2 w-2 rounded-full bg-brand-green"></span>
-          <span>Metodología Operativa</span>
+<!-- Exact Match to User's Screenshot #1: Sticky Left + Airy Stacked Step Cards -->
+<section class="bg-surface section-pad border-y border-border">
+  <div class="container-wide">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Sticky Left Column -->
+      <div class="lg:col-span-5 lg:sticky lg:top-32 space-y-6 reveal-on-scroll">
+        <div>
+          <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-3">
+            Cómo Trabajamos
+          </p>
+          <h2 class="font-display text-4xl sm:text-[48px] font-bold text-ink leading-[1.08] tracking-tight">
+            Un Proceso Claro y Seguro para su Empresa
+          </h2>
+          <p class="mt-5 text-base text-ink-muted leading-[1.7] max-w-md">
+            Desde la evaluación inicial hasta el transporte final, brindamos soluciones confiables diseñadas para áreas de SSOMA, logística y contabilidad.
+          </p>
         </div>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white leading-[1.1]">
-          Un proceso claro, seguro y controlado en 4 etapas
-        </h2>
-      </div>
-      <p class="text-sm sm:text-base text-slate-300 max-w-md leading-relaxed">
-        Estándar operativo diseñado para áreas de SSOMA, logística, operaciones y contabilidad que requieren orden y puntualidad.
-      </p>
-    </div>
 
-    <!-- 4-Step Cards (Movera dark-band pattern) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-      {steps.map((step) => (
-        <article class="group relative rounded-2xl border border-white/12 bg-white/[0.04] backdrop-blur-sm p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 hover:bg-white/[0.08] hover:border-brand-cyan/40">
-          <div>
-            <div class="flex items-start justify-between gap-4 mb-6">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-cyan/15 border border-brand-cyan/30 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-cyan">
-                Paso {step.number}
-              </span>
-              <span class="font-display text-4xl font-extrabold text-white/10 leading-none select-none group-hover:text-brand-cyan/25 transition-colors">
+        <div class="pt-2">
+          <a href={withBase('/contacto')} class="btn-ind btn-ind-green">
+            <span>Solicitar Cotización</span>
+            <span class="btn-arrow">
+              <Icon name="arrow-right" class="w-4 h-4" />
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Stacked Tall White Cards -->
+      <div class="lg:col-span-7 space-y-6">
+        {steps.map((step) => (
+          <article class="reveal-on-scroll rounded-[10px] bg-white border border-black/[0.07] p-8 sm:p-10 transition-colors hover:border-brand-blue/30">
+            <div class="flex items-center gap-4 mb-7">
+              <span class="flex h-13 w-13 items-center justify-center rounded-[6px] bg-brand-blue font-display text-lg font-bold text-white">
                 {step.number}
               </span>
+              <span class="font-display text-base font-semibold uppercase tracking-[0.14em] text-slate-300">
+                PASO
+              </span>
             </div>
-
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-brand-green border border-white/10 mb-5">
-              <Icon name={step.icon} class="w-5 h-5" />
-            </div>
-
-            <h3 class="font-display text-lg font-bold text-white leading-snug">
+            <h3 class="font-display text-2xl sm:text-[26px] font-bold text-ink leading-snug">
               {step.title}
             </h3>
-            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+            <p class="mt-3 text-base text-ink-muted leading-[1.7] max-w-xl">
               {step.description}
             </p>
-          </div>
-
-          <div class="mt-6 h-0.5 w-12 rounded-full bg-gradient-to-r from-brand-cyan to-brand-green opacity-60 group-hover:w-full transition-all duration-300" aria-hidden="true"></div>
-        </article>
-      ))}
-    </div>
-
-    <!-- 4 Trust Pillars Bottom Strip -->
-    <div class="mt-14 pt-8 border-t border-white/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      {trustPillars.map((pillar) => (
-        <div class="flex items-center gap-3">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-green/15 text-brand-green border border-brand-green/25">
-            <Icon name={pillar.icon} class="w-4.5 h-4.5" />
-          </span>
-          <span class="text-sm font-semibold text-white leading-snug">
-            {pillar.label}
-          </span>
-        </div>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>

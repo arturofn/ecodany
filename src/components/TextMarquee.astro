@@ -1,0 +1,51 @@
+---
+import { withBase } from '../utils/url';
+
+const words = [
+  'GESTIÓN INTEGRAL',
+  'RESIDUOS SÓLIDOS',
+  'RESIDUOS LÍQUIDOS',
+  'DESTRUCCIÓN SUNAT',
+  'REAPROVECHABLES',
+  'FLOTA PROPIA',
+  'CAPACITACIÓN AMBIENTAL',
+];
+---
+
+<!-- Giant Horizontal Text Marquee (Industrie signature ticker) -->
+<div class="marquee-wrapper bg-white border-y border-border py-7 sm:py-8 overflow-hidden" aria-hidden="true">
+  <div class="flex w-max animate-text-marquee items-center">
+    <div class="flex shrink-0 items-center gap-10 pr-10">
+      {words.map((word) => (
+        <span class="inline-flex items-center gap-10">
+          <span class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-navy uppercase whitespace-nowrap">
+            {word}
+          </span>
+          <img
+            src={withBase('/images/brand/icon-green.png')}
+            alt=""
+            class="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0"
+            width="32"
+            height="32"
+          />
+        </span>
+      ))}
+    </div>
+    <div class="flex shrink-0 items-center gap-10 pr-10">
+      {words.map((word) => (
+        <span class="inline-flex items-center gap-10">
+          <span class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-navy uppercase whitespace-nowrap">
+            {word}
+          </span>
+          <img
+            src={withBase('/images/brand/icon-green.png')}
+            alt=""
+            class="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0"
+            width="32"
+            height="32"
+          />
+        </span>
+      ))}
+    </div>
+  </div>
+</div>

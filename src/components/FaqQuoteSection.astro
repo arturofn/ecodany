@@ -1,0 +1,226 @@
+---
+import { faqs } from '../data/faq';
+import { services } from '../data/services';
+import { company } from '../data/company';
+import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
+---
+
+<!-- Industrie Signature Split: FAQ Left + Floating Dark Navy Quote Form Over Right-Side Photo Bleed -->
+<section class="relative bg-surface section-pad overflow-hidden border-t border-border">
+  <!-- Full-Bleed Right Background Photo -->
+  <div class="hidden lg:block absolute inset-y-0 right-0 w-[44%] overflow-hidden" aria-hidden="true">
+    <img
+      src={withBase('/images/about-team.png')}
+      alt=""
+      class="w-full h-full object-cover object-center"
+      width="960"
+      height="860"
+    />
+    <div class="absolute inset-0 bg-[#0A1F44]/45"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left: FAQ Accordion -->
+      <div class="lg:col-span-6 reveal-on-scroll">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-3">
+          Preguntas Frecuentes
+        </p>
+        <h2 class="font-display text-3xl sm:text-[44px] font-bold text-ink leading-[1.1] mb-8">
+          ¿Tiene Dudas Sobre el Servicio?
+        </h2>
+
+        <div class="space-y-3.5" data-accordion-group="faq-home">
+          {faqs.slice(0, 5).map((faq, idx) => {
+            const isOpen = idx === 0;
+            return (
+              <div
+                class="accordion-item rounded-[10px] bg-white border border-black/[0.07] overflow-hidden transition-colors data-[open=true]:border-brand-blue/35"
+                data-open={isOpen ? 'true' : 'false'}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen ? 'true' : 'false'}
+                  class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
+                >
+                  <span class="font-display text-base sm:text-[17px] font-bold text-ink leading-snug">
+                    {faq.question}
+                  </span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-surface font-display text-lg font-bold text-brand-blue">
+                    <span class="accordion-plus">+</span>
+                    <span class="accordion-minus">−</span>
+                  </span>
+                </button>
+                <div class="accordion-panel">
+                  <div>
+                    <p class="px-6 pb-6 text-[15px] text-ink-muted leading-relaxed border-t border-border pt-4">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Right: Floating Dark Navy Quote Form Over Photo Bleed -->
+      <div class="lg:col-span-6 lg:pl-8 reveal-on-scroll">
+        <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-7 sm:p-11 shadow-2xl">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green mb-2">
+            Cotización Directa
+          </p>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+            Envíe su Consulta por WhatsApp
+          </h3>
+          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+            Indíquenos los datos de su empresa y le atenderemos directamente al <strong class="text-white">{company.phoneDisplay}</strong>.
+          </p>
+
+          <form id="home-quick-quote" class="mt-7 space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input
+                name="name"
+                type="text"
+                required
+                placeholder="Nombre completo *"
+                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
+              />
+              <input
+                name="company"
+                type="text"
+                required
+                placeholder="Empresa / Razón Social *"
+                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input
+                name="phone"
+                type="tel"
+                required
+                placeholder="Teléfono / Celular *"
+                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
+              />
+              <select
+                name="service"
+                required
+                class="w-full rounded-[6px] border border-white/15 bg-[#102954] px-4 py-3.5 text-sm text-white focus:border-brand-green focus:outline-none"
+              >
+                <option value="Consulta general">Servicio de interés *</option>
+                {services.map((s) => (
+                  <option value={s.title}>{s.shortTitle}</option>
+                ))}
+              </select>
+            </div>
+
+            <textarea
+              name="details"
+              rows="3"
+              required
+              placeholder="Tipo de residuo, volumen aproximado y distrito *"
+              class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none resize-none"
+            ></textarea>
+
+            <div
+              id="hq-error"
+              role="alert"
+              class="hidden rounded-[6px] border border-red-400/50 bg-red-500/15 px-4 py-2.5 text-xs text-red-100"
+            ></div>
+
+            <div
+              id="hq-success"
+              class="hidden rounded-[6px] border border-brand-green/50 bg-brand-green/15 px-4 py-3 text-xs text-emerald-50 space-y-2"
+            >
+              <p class="font-semibold">Solicitud lista para enviar por WhatsApp.</p>
+              <a
+                id="hq-fallback"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-semibold underline text-white"
+              >
+                <Icon name="whatsapp" class="w-3.5 h-3.5" />
+                <span>Abrir WhatsApp nuevamente</span>
+              </a>
+            </div>
+
+            <button type="submit" class="btn-ind btn-ind-green w-full cursor-pointer">
+              <Icon name="whatsapp" class="w-4 h-4" />
+              <span>Enviar por WhatsApp</span>
+              <span class="btn-arrow">
+                <Icon name="arrow-right" class="w-4 h-4" />
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ whatsappNumber: company.whatsappNumber }}>
+  // FAQ accordion behavior
+  document.querySelectorAll('[data-accordion-group="faq-home"]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll('.accordion-item'));
+    items.forEach((item) => {
+      const trigger = item.querySelector('.accordion-trigger');
+      trigger?.addEventListener('click', () => {
+        const currentlyOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.accordion-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!currentlyOpen) {
+          item.setAttribute('data-open', 'true');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+
+  // Floating WhatsApp quick quote form
+  const form = document.getElementById('home-quick-quote');
+  const errBox = document.getElementById('hq-error');
+  const okBox = document.getElementById('hq-success');
+  const fallback = document.getElementById('hq-fallback');
+
+  if (form instanceof HTMLFormElement) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const name = String(d.get('name') ?? '').trim();
+      const comp = String(d.get('company') ?? '').trim();
+      const phone = String(d.get('phone') ?? '').trim();
+      const service = String(d.get('service') ?? 'Consulta general').trim();
+      const details = String(d.get('details') ?? '').trim();
+
+      if (!name || !comp || !phone || !details) {
+        if (errBox) {
+          errBox.textContent = 'Complete nombre, empresa, teléfono y detalle del requerimiento.';
+          errBox.classList.remove('hidden');
+        }
+        okBox?.classList.add('hidden');
+        return;
+      }
+
+      errBox?.classList.add('hidden');
+      const text = [
+        '*Solicitud Rápida — Web Ecodany S.A.C.*',
+        '',
+        `*Nombre:* ${name}`,
+        `*Empresa:* ${comp}`,
+        `*Teléfono:* ${phone}`,
+        `*Servicio:* ${service}`,
+        `*Detalle:* ${details}`,
+      ].join('\n');
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+      if (fallback instanceof HTMLAnchorElement) fallback.href = url;
+      okBox?.classList.remove('hidden');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>

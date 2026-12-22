@@ -1,0 +1,129 @@
+---
+import { services } from '../data/services';
+import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
+---
+
+<!-- 25% Left Intro + 75% Right Horizontal Services Carousel (shows 3 full + ~half of 4th card) -->
+<section class="bg-white section-pad overflow-hidden">
+  <div class="container-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left Column (25%) -->
+      <div class="lg:col-span-3 flex flex-col justify-between gap-8 lg:pt-4 reveal-on-scroll">
+        <div>
+          <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green-dark mb-3">
+            Nuestros Servicios
+          </p>
+          <h2 class="font-display text-3xl sm:text-[2.5rem] font-bold text-ink leading-[1.12]">
+            Soluciones de Gestión Ambiental
+          </h2>
+          <p class="mt-4 text-[15px] text-ink-muted leading-relaxed">
+            Seis líneas operativas diseñadas para industrias, almacenes y sedes corporativas en Lima.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              id="srv-prev"
+              aria-label="Servicio anterior"
+              class="flex h-12 w-12 items-center justify-center rounded-[6px] border border-border bg-surface text-ink hover:bg-navy hover:border-navy hover:text-white transition-colors cursor-pointer"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="srv-next"
+              aria-label="Siguiente servicio"
+              class="flex h-12 w-12 items-center justify-center rounded-[6px] border border-border bg-surface text-ink hover:bg-brand-green hover:border-brand-green hover:text-white transition-colors cursor-pointer"
+            >
+              <Icon name="arrow-right" class="w-5 h-5" />
+            </button>
+          </div>
+          <a
+            href={withBase('/servicios')}
+            class="inline-flex items-center gap-2 font-display text-sm font-bold text-brand-blue hover:text-navy transition-colors"
+          >
+            <span>Ver los 6 servicios</span>
+            <Icon name="arrow-right" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column (75% Horizontal Slider bleeding slightly right so 4th card peeks) -->
+      <div class="lg:col-span-9 min-w-0 xl:-mr-8">
+        <div
+          id="services-track"
+          class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-2 pr-8"
+        >
+          {services.map((service) => (
+            <article class="group snap-start shrink-0 w-[82%] sm:w-[44%] lg:w-[36%] xl:w-[26.8%] min-w-[260px] flex flex-col rounded-[10px] border border-border bg-surface overflow-hidden transition-all duration-200 hover:border-slate-300 hover:shadow-lg">
+              <div class="relative aspect-[16/10] bg-slate-200 overflow-hidden">
+                <img
+                  src={withBase(service.image)}
+                  alt={service.imageAlt}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  width="640"
+                  height="400"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="p-6 sm:p-7 bg-surface flex-1 flex flex-col">
+                <p class="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-green-dark mb-2">
+                  {service.category}
+                </p>
+                <h3 class="font-display text-[20px] font-bold text-ink leading-[1.28] group-hover:text-brand-blue transition-colors">
+                  {service.title}
+                </h3>
+                <p class="mt-3 text-[14.5px] text-ink-muted leading-relaxed flex-1">
+                  {service.summary}
+                </p>
+
+                <div class="mt-6 pt-5 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                  <a
+                    href={withBase(`/servicios/${service.slug}`)}
+                    class="font-display text-sm font-semibold text-ink group-hover:text-brand-blue transition-colors"
+                  >
+                    Ver Detalle
+                  </a>
+                  <a
+                    href={withBase(`/servicios/${service.slug}`)}
+                    aria-label={`Ir a ${service.title}`}
+                    class="flex h-10 w-10 items-center justify-center rounded-[6px] bg-white border border-border text-ink group-hover:bg-brand-green group-hover:border-brand-green group-hover:text-white transition-colors"
+                  >
+                    <Icon name="arrow-right" class="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById('services-track');
+  const prevBtn = document.getElementById('srv-prev');
+  const nextBtn = document.getElementById('srv-next');
+
+  const getStep = () => {
+    const firstCard = track?.querySelector('article');
+    return firstCard ? firstCard.getBoundingClientRect().width + 24 : 320;
+  };
+
+  prevBtn?.addEventListener('click', () => {
+    track?.scrollBy({ left: -getStep(), behavior: 'smooth' });
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    track?.scrollBy({ left: getStep(), behavior: 'smooth' });
+  });
+</script>

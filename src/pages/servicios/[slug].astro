@@ -42,37 +42,46 @@ const serviceWaUrl = getWhatsAppUrl(
     ]}
   />
 
-  <section class="py-16 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <!-- Main Content (8 cols) -->
-        <div class="lg:col-span-8 space-y-10">
-          <!-- Overview -->
+  <section class="bg-white section-pad">
+    <div class="container-wide">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div class="lg:col-span-8 space-y-12">
+          <div class="rounded-[10px] overflow-hidden border border-border bg-surface aspect-[16/9]">
+            <img
+              src={withBase(service.image)}
+              alt={service.imageAlt}
+              class="w-full h-full object-cover"
+              width="960"
+              height="540"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
           <div>
-            <div class="inline-flex items-center gap-2 rounded-full bg-brand-blue/10 px-3.5 py-1.5 text-xs font-semibold text-brand-blue mb-4">
+            <span class="inline-flex items-center gap-2 rounded-[5px] bg-surface border border-border px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-brand-blue mb-5">
               <Icon name={service.iconName} class="w-4 h-4" />
               <span>{service.badge}</span>
-            </div>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy">
+            </span>
+            <h2 class="font-display text-3xl font-bold text-ink">
               Descripción del servicio
             </h2>
-            <p class="mt-4 text-base text-slate-700 leading-relaxed font-medium border-l-4 border-brand-green pl-5 py-3 bg-surface rounded-r-xl">
+            <p class="mt-5 text-base sm:text-lg text-ink leading-relaxed font-medium border-l-4 border-brand-green pl-5 py-3 bg-surface rounded-r-[8px]">
               {service.brochureText}
             </p>
-            <p class="mt-4 text-base text-slate-600 leading-relaxed">
+            <p class="mt-5 text-base text-ink-muted leading-[1.75]">
               {service.extendedContext}
             </p>
           </div>
 
-          <!-- Scope Checklist -->
-          <div class="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8">
-            <h3 class="font-display text-xl font-bold text-navy mb-5">
+          <div class="rounded-[10px] border border-border bg-surface p-8 sm:p-10">
+            <h3 class="font-display text-2xl font-bold text-ink mb-6">
               Alcance principal
             </h3>
             <ul class="space-y-3.5">
               {service.scopeItems.map((item) => (
-                <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700">
-                  <span class="mt-0.5 flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-brand-green/15 text-brand-green-dark">
+                <li class="flex items-start gap-3 text-[15px] text-ink">
+                  <span class="mt-0.5 flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-[5px] bg-brand-green/15 text-brand-green-dark">
                     <Icon name="check" class="w-3.5 h-3.5" />
                   </span>
                   <span>{item}</span>
@@ -81,36 +90,35 @@ const serviceWaUrl = getWhatsAppUrl(
             </ul>
           </div>
 
-          <!-- Ideal For & Fleet -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div class="rounded-[10px] border border-border bg-white p-7">
               <div class="flex items-center gap-2.5 text-brand-blue mb-4">
                 <Icon name="building" class="w-5 h-5" />
-                <h3 class="font-display text-base font-bold text-navy">Dirigido a</h3>
+                <h3 class="font-display text-lg font-bold text-ink">Dirigido a</h3>
               </div>
-              <ul class="space-y-2.5 text-sm text-slate-600">
+              <ul class="space-y-2.5 text-sm text-ink-muted">
                 {service.idealFor.map((target) => (
                   <li class="flex items-start gap-2.5">
-                    <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-cyan shrink-0" aria-hidden="true"></span>
+                    <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-green shrink-0" aria-hidden="true"></span>
                     <span>{target}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs flex flex-col justify-between">
+            <div class="rounded-[10px] border border-border bg-surface p-7 flex flex-col justify-between">
               <div>
                 <div class="flex items-center gap-2.5 text-brand-blue mb-4">
                   <Icon name="truck" class="w-5 h-5" />
-                  <h3 class="font-display text-base font-bold text-navy">Soporte operativo</h3>
+                  <h3 class="font-display text-lg font-bold text-ink">Soporte operativo</h3>
                 </div>
-                <p class="text-sm text-slate-600 leading-relaxed">
+                <p class="text-sm text-ink leading-relaxed">
                   {service.unitRecommendation}
                 </p>
               </div>
               <a
                 href={withBase('/flota')}
-                class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover"
+                class="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-brand-blue hover:text-navy"
               >
                 <span>Ver unidades disponibles</span>
                 <Icon name="arrow-right" class="w-4 h-4" />
@@ -118,83 +126,70 @@ const serviceWaUrl = getWhatsAppUrl(
             </div>
           </div>
 
-          <!-- Assurance Box -->
-          <div class="rounded-2xl border border-slate-800 bg-navy-deep text-white p-7 flex flex-col sm:flex-row items-start gap-4">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-cyan/20 text-brand-cyan">
+          <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-8 flex flex-col sm:flex-row items-start gap-5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] bg-brand-green/20 text-brand-green">
               <Icon name="shield" class="w-6 h-6" />
             </span>
             <div>
-              <h3 class="font-display text-lg font-bold text-white">
+              <h3 class="font-display text-xl font-bold text-white">
                 Respaldo técnico y cumplimiento normativo
               </h3>
-              <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
                 Todos nuestros servicios son ejecutados por personal capacitado y habilitado, priorizando la salud, la seguridad en las instalaciones del cliente y la protección ambiental conforme a la normativa nacional.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Sticky Sidebar (4 cols) -->
         <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-          <!-- Quick Quote Card -->
-          <div class="rounded-2xl border border-slate-200 bg-white shadow-md overflow-hidden">
-            <div class="brand-accent-bar h-1 w-full"></div>
-            <div class="p-6 space-y-4">
-              <p class="text-xs font-bold uppercase tracking-wider text-brand-blue">
+          <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-8 space-y-5 shadow-xl">
+            <div>
+              <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green">
                 Cotización Directa
               </p>
-              <h3 class="font-display text-xl font-bold text-navy leading-snug">
-                Solicite una propuesta para {service.shortTitle}
+              <h3 class="font-display text-2xl font-bold text-white leading-snug mt-2">
+                Propuesta para {service.shortTitle}
               </h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Envíenos los detalles de su requerimiento y coordine directamente con nuestro equipo comercial.
+              <p class="text-sm text-slate-300 leading-relaxed mt-2">
+                Envíe los detalles de su requerimiento y coordine directamente con nuestro equipo comercial.
               </p>
-              <div class="space-y-2.5 pt-2">
-                <a
-                  href={withBase(`/contacto?servicio=${service.slug}`)}
-                  class="btn-pill btn-pill-primary w-full justify-between"
-                >
-                  <span>Formulario de cotización</span>
-                  <span class="btn-pill-icon">
-                    <Icon name="arrow-right" class="w-4 h-4" />
-                  </span>
-                </a>
-                <a
-                  href={serviceWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-pill btn-pill-emerald w-full justify-between"
-                >
-                  <span class="inline-flex items-center gap-2">
-                    <Icon name="whatsapp" class="w-4 h-4" />
-                    WhatsApp {company.phoneDisplay}
-                  </span>
-                  <span class="btn-pill-icon">
-                    <Icon name="arrow-right" class="w-4 h-4" />
-                  </span>
-                </a>
-              </div>
-              <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
-                <p><strong class="text-slate-700">Correo:</strong> {company.email}</p>
-                <p><strong class="text-slate-700">Base:</strong> {company.address}</p>
-              </div>
+            </div>
+            <div class="space-y-3 pt-2">
+              <a href={withBase(`/contacto?servicio=${service.slug}`)} class="btn-ind btn-ind-green w-full">
+                <span>Ir al formulario</span>
+                <span class="btn-arrow">
+                  <Icon name="arrow-right" class="w-4 h-4" />
+                </span>
+              </a>
+              <a
+                href={serviceWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ind btn-ind-ghost-light w-full"
+              >
+                <Icon name="whatsapp" class="w-4 h-4" />
+                <span>WhatsApp {company.phoneDisplay}</span>
+              </a>
+            </div>
+            <div class="pt-4 border-t border-white/15 text-xs text-slate-300 space-y-1.5">
+              <p><strong class="text-white">Correo:</strong> {company.email}</p>
+              <p><strong class="text-white">Base:</strong> {company.address}</p>
             </div>
           </div>
 
-          <!-- Other Services Nav -->
-          <div class="rounded-2xl border border-slate-200 bg-surface p-5">
-            <h3 class="font-display text-xs font-bold uppercase tracking-[0.16em] text-navy mb-3 px-2">
+          <div class="rounded-[10px] border border-border bg-surface p-6">
+            <h3 class="font-display text-xs font-bold uppercase tracking-[0.16em] text-navy mb-4 px-2">
               Otros Servicios
             </h3>
-            <ul class="space-y-1">
+            <ul class="space-y-1.5">
               {otherServices.map((other) => (
                 <li>
                   <a
                     href={withBase(`/servicios/${other.slug}`)}
-                    class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm text-slate-700 hover:bg-white hover:text-brand-blue hover:shadow-xs transition-all"
+                    class="flex items-center justify-between gap-2 rounded-[6px] px-3 py-2.5 text-sm text-ink hover:bg-white hover:text-brand-blue transition-colors"
                   >
                     <span class="flex items-center gap-2.5 font-medium">
-                      <span class="text-[11px] font-bold text-slate-400">{other.number}</span>
+                      <span class="font-display text-xs font-bold text-brand-green-dark">{other.number}</span>
                       <span>{other.shortTitle}</span>
                     </span>
                     <Icon name="chevron-right" class="w-4 h-4 text-slate-400 shrink-0" />

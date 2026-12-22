@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0B2241;
-  --color-navy-light: #13315C;
-  --color-navy-deep: #07172E;
-  --color-brand-blue: #004A99;
-  --color-brand-blue-hover: #003978;
-  --color-brand-cyan: #00A6E6;
-  --color-brand-green: #65B32E;
-  --color-brand-green-dark: #4B8F1E;
-  --color-surface: #F4F7FA;
+  --color-navy: #0A1F44;
+  --color-navy-deep: #071632;
+  --color-ink: #18232D;
+  --color-ink-muted: #5A636E;
+  --color-surface: #F5F6F8;
+  --color-border: #E3E6EA;
 
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Ecodany brand palette replacing Industrie's signal red */
+  --color-brand-blue: #004A99;
+  --color-brand-blue-hover: #003875;
+  --color-brand-green: #5EA826;
+  --color-brand-green-hover: #4B8D1B;
+  --color-brand-green-dark: #437E18;
+  --color-brand-cyan: #00A6E6;
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -19,7 +25,7 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #1E293B;
+    color: var(--color-ink-muted);
     background-color: #FFFFFF;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -27,162 +33,164 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    color: var(--color-navy);
-    letter-spacing: -0.025em;
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
   }
 }
 
-.bg-corporate-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
+/* Industrie Wide Containers & Generous Spacing */
+.container-wide {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
-.bg-light-grid {
-  background-image:
-    linear-gradient(to right, rgba(11, 34, 65, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 34, 65, 0.032) 1px, transparent 1px);
-  background-size: 40px 40px;
+.container-xl {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
-.brand-accent-bar {
-  background: linear-gradient(90deg, #004A99 0%, #00A6E6 55%, #65B32E 100%);
+@media (min-width: 640px) {
+  .container-wide,
+  .container-xl {
+    padding-inline: 2rem;
+  }
 }
 
-/* Agency-grade Pill CTAs with circular arrow badge */
-.btn-pill {
+.section-pad {
+  padding-block: 5rem;
+}
+
+@media (min-width: 640px) {
+  .section-pad {
+    padding-block: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: 7rem;
+  }
+}
+
+/* Crisp Corporate Buttons (6px radius) */
+.btn-ind {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  border-radius: 9999px;
+  gap: 0.625rem;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
   font-weight: 600;
-  font-size: 0.875rem;
   line-height: 1;
-  padding: 0.375rem 0.375rem 0.375rem 1.375rem;
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  padding: 1rem 1.75rem;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.btn-pill .btn-pill-icon {
+.btn-ind .btn-arrow {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 9999px;
-  flex-shrink: 0;
-  transition: transform 200ms ease, background-color 200ms ease;
+  transition: transform 180ms ease;
 }
 
-.btn-pill:hover .btn-pill-icon {
-  transform: translateX(2px);
+.btn-ind:hover .btn-arrow {
+  transform: translateX(3px);
 }
 
-.btn-pill-primary {
-  background-color: var(--color-brand-blue);
-  color: #FFFFFF;
-  box-shadow: 0 6px 20px -6px rgba(0, 74, 153, 0.45);
-}
-
-.btn-pill-primary:hover {
-  background-color: var(--color-brand-blue-hover);
-  box-shadow: 0 10px 24px -6px rgba(0, 74, 153, 0.55);
-}
-
-.btn-pill-primary .btn-pill-icon {
-  background-color: rgba(255, 255, 255, 0.16);
+.btn-ind-green {
+  background-color: var(--color-brand-green);
   color: #FFFFFF;
 }
 
-.btn-pill-light {
-  background-color: #FFFFFF;
-  color: var(--color-navy);
-  box-shadow: 0 8px 24px -8px rgba(7, 23, 46, 0.35);
+.btn-ind-green:hover {
+  background-color: var(--color-brand-green-hover);
 }
 
-.btn-pill-light:hover {
-  background-color: #F1F5F9;
-}
-
-.btn-pill-light .btn-pill-icon {
+.btn-ind-blue {
   background-color: var(--color-brand-blue);
   color: #FFFFFF;
 }
 
-.btn-pill-dark {
+.btn-ind-blue:hover {
+  background-color: var(--color-navy);
+}
+
+.btn-ind-navy {
   background-color: var(--color-navy);
   color: #FFFFFF;
 }
 
-.btn-pill-dark:hover {
-  background-color: var(--color-navy-light);
+.btn-ind-navy:hover {
+  background-color: var(--color-brand-blue);
 }
 
-.btn-pill-dark .btn-pill-icon {
-  background-color: rgba(0, 166, 230, 0.2);
-  color: var(--color-brand-cyan);
-}
-
-.btn-pill-outline {
+.btn-ind-light {
   background-color: #FFFFFF;
   color: var(--color-navy);
-  border: 1px solid #CBD5E1;
 }
 
-.btn-pill-outline:hover {
-  border-color: var(--color-brand-blue);
-  color: var(--color-brand-blue);
-  background-color: #F8FAFC;
+.btn-ind-light:hover {
+  background-color: var(--color-surface);
 }
 
-.btn-pill-outline .btn-pill-icon {
-  background-color: #F1F5F9;
-  color: var(--color-navy);
+.btn-ind-outline {
+  background-color: transparent;
+  color: var(--color-ink);
+  border-color: #CBD5E1;
 }
 
-.btn-pill-outline:hover .btn-pill-icon {
-  background-color: rgba(0, 74, 153, 0.1);
-  color: var(--color-brand-blue);
-}
-
-.btn-pill-emerald {
-  background-color: #059669;
-  color: #FFFFFF;
-  box-shadow: 0 6px 20px -6px rgba(5, 150, 105, 0.45);
-}
-
-.btn-pill-emerald:hover {
-  background-color: #10B981;
-}
-
-.btn-pill-emerald .btn-pill-icon {
-  background-color: rgba(255, 255, 255, 0.18);
+.btn-ind-outline:hover {
+  border-color: var(--color-navy);
+  background-color: var(--color-navy);
   color: #FFFFFF;
 }
 
-.btn-pill-ghost-light {
+.btn-ind-ghost-light {
   background-color: rgba(255, 255, 255, 0.08);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
-.btn-pill-ghost-light:hover {
-  background-color: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.4);
+.btn-ind-ghost-light:hover {
+  background-color: #FFFFFF;
+  color: var(--color-navy);
+  border-color: #FFFFFF;
 }
 
-.btn-pill-ghost-light .btn-pill-icon {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
+/* Signature Chamfered Frame (Industrie About photo cutout) */
+.clip-chamfer {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%);
 }
 
-/* Smooth Accordion Panel */
+/* Smooth Scroll Reveal (Progressive Enhancement — visible without JS!) */
+html.has-reveal-js .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.has-reveal-js .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide scrollbars cleanly on horizontal Services carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Accordion Smooth Transition */
 .accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 260ms ease;
+  transition: grid-template-rows 240ms ease;
 }
 
 .accordion-item[data-open="true"] .accordion-panel {
@@ -193,15 +201,19 @@
   overflow: hidden;
 }
 
-.accordion-item .accordion-chevron {
-  transition: transform 220ms ease, background-color 220ms ease, color 220ms ease;
+.accordion-item .accordion-minus {
+  display: none;
 }
 
-.accordion-item[data-open="true"] .accordion-chevron {
-  transform: rotate(180deg);
+.accordion-item[data-open="true"] .accordion-plus {
+  display: none;
 }
 
-/* Seamless Right-to-Left Clients Marquee */
+.accordion-item[data-open="true"] .accordion-minus {
+  display: inline;
+}
+
+/* Marquee Animations */
 @keyframes marquee-rtl {
   0% {
     transform: translate3d(0, 0, 0);
@@ -216,18 +228,50 @@
   will-change: transform;
 }
 
-.marquee-wrapper:hover .animate-marquee-rtl {
+.animate-text-marquee {
+  animation: marquee-rtl 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee-rtl,
+.marquee-wrapper:hover .animate-text-marquee {
   animation-play-state: paused;
 }
 
+/* Header scroll transition */
+#site-header[data-scrolled="true"] #header-utility {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-bottom-width: 0;
+}
+
+#site-header[data-transparent="true"][data-scrolled="false"] #header-main {
+  background-color: rgba(10, 31, 68, 0.35);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+#site-header[data-transparent="true"][data-scrolled="true"] #header-main,
+#site-header[data-transparent="false"] #header-main {
+  background-color: #0A1F44;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 28px -12px rgba(7, 22, 50, 0.5);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee-rtl {
+  .animate-marquee-rtl,
+  .animate-text-marquee {
     animation: none;
   }
+  html.has-reveal-js .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .accordion-panel,
-  .accordion-item .accordion-chevron,
-  .btn-pill,
-  .btn-pill .btn-pill-icon {
+  .btn-ind,
+  .btn-ind .btn-arrow {
     transition: none;
   }
 }

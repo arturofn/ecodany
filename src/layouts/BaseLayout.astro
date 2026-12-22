@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import CustomCursor from '../components/CustomCursor.astro';
 import { company } from '../data/company';
 import { withBase } from '../utils/url';
 
@@ -10,12 +11,14 @@ export interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  transparentHeader?: boolean;
 }
 
 const {
   title,
   description = 'Ecodany S.A.C. — Empresa peruana especializada en Gestión Integral de Residuos sólidos y líquidos, destrucción notarial ante SUNAT y comercialización de residuos reaprovechables.',
   currentPath = Astro.url.pathname,
+  transparentHeader = false,
 } = Astro.props;
 
 const fullTitle = title.includes('Ecodany') ? title : `${title} | ${company.name}`;
@@ -37,20 +40,49 @@ const fullTitle = title.includes('Ecodany') ? title : `${title} | ${company.name
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(withBase('/images/hero-operations.png'), Astro.site ?? 'https://arturofn.github.io').toString()} />
 
-    <!-- Fonts -->
+    <!-- Fonts: Space Grotesk (Display & UI) + Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-slate-800">
-    <Header currentPath={currentPath} />
+  <body class="min-h-screen flex flex-col bg-white text-ink-muted">
+    <Header currentPath={currentPath} transparentOnHero={transparentHeader} />
     <main class="flex-1">
       <slot />
     </main>
     <Footer />
     <WhatsAppFloat />
+    <CustomCursor />
+
+    <script>
+      // Progressive-enhancement scroll reveal (content stays visible without JS)
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll('.reveal-on-scroll');
+      if (!reduceMotion && targets.length > 0 && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('has-reveal-js');
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            el.classList.add('is-visible');
+          } else {
+            io.observe(el);
+          }
+        });
+      }
+    </script>
   </body>
 </html>

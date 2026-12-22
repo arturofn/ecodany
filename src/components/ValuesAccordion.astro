@@ -10,60 +10,38 @@ export interface Props {
 const { showLink = true } = Astro.props;
 ---
 
-<section class="py-20 lg:py-28 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="bg-white section-pad">
+  <div class="container-wide">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <!-- Left Editorial Image (Carrgoflow 50/50 split) -->
-      <div class="lg:col-span-6 relative">
-        <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-xl">
+      <div class="lg:col-span-6">
+        <div class="rounded-[10px] overflow-hidden border border-border clip-chamfer">
           <img
             src={withBase('/images/about-team.png')}
-            alt="Especialistas ambientales de Ecodany S.A.C. inspeccionando operaciones industriales"
+            alt="Especialistas ambientales de Ecodany S.A.C."
             class="w-full h-auto object-cover aspect-[4/3]"
             width="800"
             height="600"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/15 to-transparent" aria-hidden="true"></div>
-
-          <!-- Editorial Floating Overlay Badge -->
-          <div class="absolute left-5 right-5 bottom-5 flex items-center gap-3.5 rounded-xl border border-white/20 bg-navy-deep/85 backdrop-blur-md p-4">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
-              <img src={withBase('/images/brand/icon-blue.png')} alt="" class="w-full h-full object-contain" aria-hidden="true" />
-            </div>
-            <div class="min-w-0">
-              <p class="font-display text-sm font-bold text-white leading-snug">
-                {company.name} · Enfoque Ambiental B2B
-              </p>
-              <p class="text-xs text-slate-300 leading-snug mt-0.5">
-                Protección ambiental para el desarrollo sostenible de la comunidad.
-              </p>
-            </div>
-          </div>
         </div>
       </div>
 
-      <!-- Right Copy + Interactive Values Accordion -->
       <div class="lg:col-span-6">
-        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-blue mb-3">
-          <span class="h-2 w-2 rounded-full bg-brand-green"></span>
-          <span>Quiénes Somos y Valores</span>
-        </div>
-
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy leading-[1.12]">
-          Operamos con rigor técnico, salud y respeto ambiental
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green-dark mb-3">
+          Quiénes Somos y Valores
+        </p>
+        <h2 class="font-display text-3xl sm:text-[44px] font-bold text-ink leading-[1.1]">
+          Comprometidos con el Medio Ambiente y la Normativa
         </h2>
-        <p class="mt-4 text-base text-slate-600 leading-relaxed">
+        <p class="mt-5 text-base text-ink-muted leading-[1.7]">
           {company.aboutLead} {company.aboutBody}
         </p>
 
-        <!-- Interactive Accordion -->
         <div class="mt-8 space-y-3" data-accordion-group="values">
           {company.values.map((val, idx) => {
-            const num = String(idx + 1).padStart(2, '0');
             const isOpen = idx === 0;
             return (
               <div
-                class="accordion-item rounded-xl border border-slate-200 bg-surface/70 transition-colors data-[open=true]:border-brand-blue/40 data-[open=true]:bg-white data-[open=true]:shadow-sm"
+                class="accordion-item rounded-[10px] border border-border bg-surface overflow-hidden transition-colors data-[open=true]:bg-white data-[open=true]:border-brand-blue/35"
                 data-open={isOpen ? 'true' : 'false'}
               >
                 <button
@@ -72,20 +50,21 @@ const { showLink = true } = Astro.props;
                   class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
                 >
                   <div class="flex items-center gap-3.5 min-w-0">
-                    <span class="text-xs font-bold font-display text-brand-cyan bg-navy px-2.5 py-1 rounded-md shrink-0">
-                      {num}
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-white border border-border text-brand-blue">
+                      <Icon name={val.icon} class="w-4.5 h-4.5" />
                     </span>
-                    <span class="font-display text-base font-bold text-navy truncate">
+                    <span class="font-display text-base font-bold text-ink truncate">
                       {val.title}
                     </span>
                   </div>
-                  <span class="accordion-chevron flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600">
-                    <Icon name="chevron-down" class="w-4 h-4" />
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-white border border-border font-display text-base font-bold text-brand-blue">
+                    <span class="accordion-plus">+</span>
+                    <span class="accordion-minus">−</span>
                   </span>
                 </button>
                 <div class="accordion-panel">
                   <div>
-                    <p class="px-5 pb-4 pl-[4.25rem] text-sm text-slate-600 leading-relaxed">
+                    <p class="px-5 pb-5 pl-[4.25rem] text-sm text-ink-muted leading-relaxed">
                       {val.description}
                     </p>
                   </div>
@@ -97,9 +76,9 @@ const { showLink = true } = Astro.props;
 
         {showLink && (
           <div class="mt-8">
-            <a href={withBase('/nosotros')} class="btn-pill btn-pill-outline">
-              <span>Conocer más sobre {company.name}</span>
-              <span class="btn-pill-icon">
+            <a href={withBase('/nosotros')} class="btn-ind btn-ind-blue">
+              <span>Conocer Más</span>
+              <span class="btn-arrow">
                 <Icon name="arrow-right" class="w-4 h-4" />
               </span>
             </a>
