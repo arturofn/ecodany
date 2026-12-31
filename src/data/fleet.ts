@@ -1,99 +1,110 @@
-export interface FleetSpecPill {
+export interface FleetCoveredService {
+  slug: string;
   label: string;
-  value: string;
 }
 
+export type FleetUnitId = 'furgones' | 'cisternas' | 'furgon-sotano';
+
 export interface FleetUnit {
-  id: string;
+  id: FleetUnitId;
   name: string;
   code: string;
   category: string;
+  highlightBadge: string;
+  shortSummary: string;
   summary: string;
-  specPills: FleetSpecPill[];
+  coveredServices: FleetCoveredService[];
   applications: string[];
   image: string;
   imageAlt: string;
+  imageClass?: string;
+  secondaryImage?: string;
+  secondaryImageAlt?: string;
+  defaultQuoteSlug: string;
 }
 
 export const fleetUnits: FleetUnit[] = [
   {
     id: 'furgones',
-    name: 'Furgones Cerrados',
+    name: 'Furgón Cerrado',
     code: 'UNI-01',
-    category: 'Carga Segura y Contenida',
+    category: 'Residuos Sólidos y Activos',
+    highlightBadge: 'Carga Cerrada Segura',
+    shortSummary:
+      'Recolección y traslado seguro de residuos sólidos, materiales reaprovechables y activos para destrucción notarial.',
     summary:
-      'Unidades cerradas ideales para el traslado seguro y reservado de residuos sólidos, materiales reaprovechables y activos sujetos a destrucción notarial.',
-    specPills: [
-      { label: 'Carga', value: 'Sólidos / Activos' },
-      { label: 'Carrocería', value: 'Cerrada segura' },
-      { label: 'Uso ideal', value: 'SUNAT y reciclaje' },
+      'Unidad cerrada diseñada para el retiro ordenado y reservado de residuos sólidos peligrosos y no peligrosos, excedentes valorizables y mercaderías sujetas a destrucción notarial ante SUNAT.',
+    coveredServices: [
+      { slug: 'recoleccion-y-transporte-residuos-solidos', label: 'Residuos Sólidos' },
+      { slug: 'destruccion-notarial-de-activos', label: 'Destrucción Notarial SUNAT' },
+      { slug: 'comercializacion-de-residuos-reaprovechables', label: 'Residuos Reaprovechables' },
+      { slug: 'gestion-integral-de-residuos', label: 'Gestión Integral' },
     ],
     applications: [
-      'Residuos sólidos embalados o en contenedores',
-      'Traslado para destrucción notarial de activos',
-      'Recolección de residuos reaprovechables',
+      'Recolección de residuos sólidos peligrosos y no peligrosos embalados o en contenedores.',
+      'Traslado seguro y reservado para destrucción notarial de activos ante SUNAT.',
+      'Retiro de materiales reaprovechables en plantas industriales y almacenes.',
     ],
-    image: '/images/fleet-furgon.png',
-    imageAlt: 'Furgón industrial blanco de flota corporativa',
-  },
-  {
-    id: 'compactadores',
-    name: 'Camiones Compactadores',
-    code: 'UNI-02',
-    category: 'Alta Capacidad Sólida',
-    summary:
-      'Unidades diseñadas para optimizar el volumen en la recolección y transporte continuo de residuos sólidos generados en plantas, almacenes y sedes corporativas.',
-    specPills: [
-      { label: 'Carga', value: 'Residuos sólidos' },
-      { label: 'Sistema', value: 'Compactación' },
-      { label: 'Uso ideal', value: 'Alto volumen' },
-    ],
-    applications: [
-      'Recolección programada de residuos sólidos',
-      'Operaciones de gestión integral en grandes instalaciones',
-      'Reducción de volumen para traslado eficiente',
-    ],
-    image: '/images/fleet-compactador.png',
-    imageAlt: 'Camión compactador blanco de residuos sólidos',
+    image: '/images/fleet-real/08-hyundai-sede-corporativa.jpg',
+    imageAlt: 'Furgón cerrado y personal operativo de Ecodany S.A.C. en sede corporativa',
+    imageClass: 'object-[36%_78%] scale-[1.24] origin-[38%_78%]',
+    defaultQuoteSlug: 'recoleccion-y-transporte-residuos-solidos',
   },
   {
     id: 'cisternas',
-    name: 'Camiones Cisterna',
-    code: 'UNI-03',
-    category: 'Succión y Líquidos',
+    name: 'Camión Cisterna de Succión',
+    code: 'UNI-02',
+    category: 'Succión de Residuos Líquidos',
+    highlightBadge: 'Succión al Vacío',
+    shortSummary:
+      'Succión y transporte seguro de residuos líquidos peligrosos y no peligrosos bajo supervisión profesional.',
     summary:
-      'Unidades especializadas para la succión y transporte seguro de residuos líquidos peligrosos y no peligrosos bajo supervisión profesional.',
-    specPills: [
-      { label: 'Carga', value: 'Residuos líquidos' },
-      { label: 'Alcance', value: 'Peligrosos / No pel.' },
-      { label: 'Control', value: 'Supervisión técnica' },
+      'Unidad cisterna equipada con sistema de succión y válvulas de control para la evacuación segura de efluentes, lodos, trampas de grasa y residuos líquidos industriales.',
+    coveredServices: [
+      { slug: 'succion-y-transporte-residuos-liquidos', label: 'Succión de Residuos Líquidos' },
+      { slug: 'gestion-integral-de-residuos', label: 'Gestión Integral' },
     ],
     applications: [
-      'Succión de efluentes y residuos líquidos peligrosos',
-      'Transporte de residuos líquidos no peligrosos',
-      'Atención bajo protocolos de ingreso a planta',
+      'Succión y traslado controlado de residuos líquidos peligrosos y no peligrosos.',
+      'Evacuación de trampas de grasa, pozos, tanques y efluentes industriales.',
+      'Operación con personal habilitado y supervisión profesional en planta.',
     ],
-    image: '/images/fleet-cisterna.png',
-    imageAlt: 'Camión cisterna industrial de acero inoxidable y cabina blanca',
+    image: '/images/fleet-cisterna-ecodany.jpg',
+    imageAlt: 'Camión cisterna de succión de residuos líquidos de Ecodany S.A.C.',
+    secondaryImage: '/images/fleet-cisterna-succion.jpg',
+    secondaryImageAlt:
+      'Vista posterior del sistema de succión, manguera y válvulas del camión cisterna de Ecodany S.A.C.',
+    defaultQuoteSlug: 'succion-y-transporte-residuos-liquidos',
   },
   {
-    id: 'remolques',
-    name: 'Remolques y Unidades Especiales',
-    code: 'UNI-04',
-    category: 'Gran Volumen Industrial',
+    id: 'furgon-sotano',
+    name: 'Furgón para Sótanos',
+    code: 'UNI-03',
+    category: 'Acceso a Sótanos · Altura 2.0 m',
+    highlightBadge: 'Altura máx. 2.0 m',
+    shortSummary:
+      'Unidad compacta de perfil bajo (2 m de alto) diseñada para ingresar a sótanos y estacionamientos subterráneos.',
     summary:
-      'Unidades de apoyo para requerimientos logísticos de mayor escala, cargas voluminosas y operaciones industriales específicas según necesidad del cliente.',
-    specPills: [
-      { label: 'Carga', value: 'Gran volumen' },
-      { label: 'Modalidad', value: 'Operativos industriales' },
-      { label: 'Acceso', value: 'Personal habilitado' },
+      'Furgón cerrado cuya carrocería no supera la altura de la cabina, permitiendo el acceso directo a sótanos (-1, -2, -3) en edificios corporativos, hoteles, clínicas y centros comerciales.',
+    coveredServices: [
+      { slug: 'recoleccion-y-transporte-residuos-solidos', label: 'Residuos Sólidos en Sótanos' },
+      { slug: 'comercializacion-de-residuos-reaprovechables', label: 'Residuos Reaprovechables' },
+      { slug: 'gestion-integral-de-residuos', label: 'Gestión Integral' },
     ],
     applications: [
-      'Traslado de cargas industriales de gran volumen',
-      'Apoyo en operativos especiales y bajas de activos',
-      'Movilización de materiales para valorización o reciclaje',
+      'Ingreso directo a sótanos y estacionamientos con altura restringida hasta 2.10 m.',
+      'Recolección ordenada en edificios corporativos, clínicas, hoteles y centros comerciales.',
+      'Retiro seguro desde el punto de acopio sin maniobras externas innecesarias.',
     ],
-    image: '/images/fleet-remolque.png',
-    imageAlt: 'Tractocamión blanco con remolque industrial',
+    image: '/images/fleet-furgon-sotano.jpg',
+    imageAlt:
+      'Furgón de perfil bajo de 2 metros de altura de Ecodany S.A.C. ingresando a un sótano con altura máxima de 2.10 m',
+    defaultQuoteSlug: 'recoleccion-y-transporte-residuos-solidos',
   },
 ];
+
+export function getFleetUnitsByIds(ids: string[]): FleetUnit[] {
+  return ids
+    .map((id) => fleetUnits.find((unit) => unit.id === id))
+    .filter((unit): unit is FleetUnit => Boolean(unit));
+}

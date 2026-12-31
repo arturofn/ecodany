@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
 import Icon from '../../components/Icon.astro';
 import { services, type ServiceItem } from '../../data/services';
+import { getFleetUnitsByIds } from '../../data/fleet';
 import { company, getWhatsAppUrl } from '../../data/company';
 import { withBase } from '../../utils/url';
 
@@ -20,6 +21,7 @@ interface Props {
 
 const { service } = Astro.props;
 const otherServices = services.filter((s) => s.slug !== service.slug);
+const assignedUnits = getFleetUnitsByIds(service.unitIds);
 
 const serviceWaUrl = getWhatsAppUrl(
   `Hola Ecodany S.A.C., deseo cotizar el servicio de *${service.title}*. Por favor indíquenme los pasos para recibir una propuesta.`
@@ -44,8 +46,8 @@ const serviceWaUrl = getWhatsAppUrl(
 
   <section class="bg-white section-pad">
     <div class="container-wide">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-        <div class="lg:col-span-8 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+        <div class="lg:col-span-8 space-y-8 sm:space-y-12">
           <div class="rounded-[10px] overflow-hidden border border-border bg-surface aspect-[16/9]">
             <img
               src={withBase(service.image)}
@@ -63,7 +65,7 @@ const serviceWaUrl = getWhatsAppUrl(
               <Icon name={service.iconName} class="w-4 h-4" />
               <span>{service.badge}</span>
             </span>
-            <h2 class="font-display text-3xl font-bold text-ink">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
               Descripción del servicio
             </h2>
             <p class="mt-5 text-base sm:text-lg text-ink leading-relaxed font-medium border-l-4 border-brand-green pl-5 py-3 bg-surface rounded-r-[8px]">
@@ -74,7 +76,7 @@ const serviceWaUrl = getWhatsAppUrl(
             </p>
           </div>
 
-          <div class="rounded-[10px] border border-border bg-surface p-8 sm:p-10">
+          <div class="rounded-[10px] border border-border bg-surface p-6 sm:p-10">
             <h3 class="font-display text-2xl font-bold text-ink mb-6">
               Alcance principal
             </h3>
@@ -91,7 +93,7 @@ const serviceWaUrl = getWhatsAppUrl(
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="rounded-[10px] border border-border bg-white p-7">
+            <div class="rounded-[10px] border border-border bg-white p-6 sm:p-7">
               <div class="flex items-center gap-2.5 text-brand-blue mb-4">
                 <Icon name="building" class="w-5 h-5" />
                 <h3 class="font-display text-lg font-bold text-ink">Dirigido a</h3>
@@ -106,7 +108,7 @@ const serviceWaUrl = getWhatsAppUrl(
               </ul>
             </div>
 
-            <div class="rounded-[10px] border border-border bg-surface p-7 flex flex-col justify-between">
+            <div class="rounded-[10px] border border-border bg-surface p-6 sm:p-7 flex flex-col justify-between">
               <div>
                 <div class="flex items-center gap-2.5 text-brand-blue mb-4">
                   <Icon name="truck" class="w-5 h-5" />
@@ -115,18 +117,45 @@ const serviceWaUrl = getWhatsAppUrl(
                 <p class="text-sm text-ink leading-relaxed">
                   {service.unitRecommendation}
                 </p>
+
+                {assignedUnits.length > 0 && (
+                  <div class="mt-4 space-y-2.5">
+                    {assignedUnits.map((unit) => (
+                      <a
+                        href={withBase(`/flota#${unit.id}`)}
+                        class="group flex items-center gap-3 rounded-[8px] border border-border bg-white p-2.5 hover:border-brand-blue/40 hover:shadow-xs transition-all"
+                      >
+                        <img
+                          src={withBase(unit.image)}
+                          alt={unit.imageAlt}
+                          class={`h-12 w-16 rounded-[5px] object-cover shrink-0 bg-slate-100 ${unit.imageClass ?? 'object-center'}`}
+                          width="96"
+                          height="72"
+                        />
+                        <div class="min-w-0">
+                          <p class="font-display text-xs font-bold text-ink group-hover:text-brand-blue truncate">
+                            {unit.name}
+                          </p>
+                          <p class="text-[11px] text-ink-muted truncate">
+                            {unit.highlightBadge}
+                          </p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
               <a
                 href={withBase('/flota')}
                 class="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold text-brand-blue hover:text-navy"
               >
-                <span>Ver unidades disponibles</span>
+                <span>Ver flota completa</span>
                 <Icon name="arrow-right" class="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-8 flex flex-col sm:flex-row items-start gap-5">
+          <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] bg-brand-green/20 text-brand-green">
               <Icon name="shield" class="w-6 h-6" />
             </span>
@@ -142,7 +171,7 @@ const serviceWaUrl = getWhatsAppUrl(
         </div>
 
         <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-          <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-8 space-y-5 shadow-xl">
+          <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-6 sm:p-8 space-y-5 shadow-xl">
             <div>
               <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green">
                 Cotización Directa

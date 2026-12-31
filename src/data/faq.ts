@@ -33,7 +33,7 @@ export const faqs: FaqItem[] = [
     number: '05',
     question: '¿Qué tipo de unidades integran la flota de Ecodany S.A.C.?',
     answer:
-      'Contamos con una amplia flota propia preparada para distintos volúmenes y tipos de residuo: furgones cerrados, camiones compactadores, camiones cisterna, remolques y otras unidades especiales según el requerimiento de cada operación.',
+      'Contamos con unidades asignadas según el servicio y el tipo de acceso: furgones cerrados para residuos sólidos, activos notariales y reaprovechables; camión cisterna para succión de residuos líquidos; y furgón de perfil bajo de 2 metros de altura para ingresar directamente a sótanos y estacionamientos subterráneos.',
   },
   {
     number: '06',
@@ -45,6 +45,6 @@ export const faqs: FaqItem[] = [
     number: '07',
     question: '¿Cómo puedo solicitar una cotización para mi empresa?',
     answer:
-      'Puede completar el formulario de nuestra página de Contacto para abrir un mensaje estructurado directamente en WhatsApp al 962 316 744, o escribirnos al correo danieljaureguipadilla@gmail.com indicando el tipo de residuo, volumen estimado y distrito de atención.',
+      'Puede completar el formulario de nuestra página de Contacto para abrir un mensaje estructurado directamente en WhatsApp al 989 034 930, o escribirnos al correo danieljaureguipadilla@gmail.com indicando el tipo de residuo, volumen estimado y distrito de atención.',
   },
 ];

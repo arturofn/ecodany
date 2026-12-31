@@ -6,45 +6,174 @@ import FaqSection from '../components/FaqSection.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import Icon from '../components/Icon.astro';
 import { services } from '../data/services';
+import { getFleetUnitsByIds } from '../data/fleet';
 import { withBase } from '../utils/url';
+
+const operacionServices = services.filter((s) => s.group === 'operacion');
+const especializadosServices = services.filter((s) => s.group === 'especializados');
 ---
 
 <BaseLayout
   title="Servicios"
-  description="Servicios corporativos de gestión integral de residuos sólidos y líquidos, capacitación ambiental, destrucción notarial ante SUNAT y comercialización de residuos reaprovechables."
+  description="Servicios corporativos de recolección de residuos sólidos (incluyendo sótanos), succión de residuos líquidos, gestión integral, destrucción notarial ante SUNAT, reaprovechables y capacitación."
   currentPath="/servicios"
 >
   <PageHeader
     eyebrow="Portafolio Corporativo"
     title="Nuestros Servicios"
-    subtitle="Soluciones integrales para el manejo responsable de residuos sólidos, líquidos y activos empresariales bajo normativa nacional."
+    subtitle="Soluciones organizadas según la operación y la unidad que cubre cada requerimiento bajo normativa nacional."
     breadcrumbs={[
       { label: 'Inicio', href: '/' },
       { label: 'Servicios' },
     ]}
   />
 
+  <!-- GROUP 1: Operación y Flota Propia -->
   <section class="bg-white section-pad">
     <div class="container-wide">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-        {services.map((service) => (
-          <article
-            class={`group flex flex-col rounded-[10px] border p-8 sm:p-10 transition-all duration-200 hover:shadow-xl ${
-              service.featured
-                ? 'border-brand-blue/35 bg-surface'
-                : 'border-border bg-white hover:border-brand-blue/35'
-            }`}
-          >
-            <div class="flex items-start justify-between gap-4 mb-6">
-              <div class="flex items-center gap-4">
-                <span class="flex h-13 w-13 shrink-0 items-center justify-center rounded-[8px] bg-navy text-white font-display text-lg font-bold group-hover:bg-brand-green transition-colors">
+      <div class="max-w-3xl mb-8 sm:mb-12">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-3">
+          Operación y Flota Propia
+        </p>
+        <h2 class="font-display text-[28px] sm:text-[42px] font-bold text-ink leading-[1.12]">
+          Recolección, Succión y Gestión Integral
+        </h2>
+        <p class="mt-3.5 text-base text-ink-muted leading-relaxed">
+          Servicios principales respaldados directamente por nuestros furgones cerrados, camión cisterna de succión y furgón de 2 metros para sótanos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        {operacionServices.map((service) => {
+          const assignedUnits = getFleetUnitsByIds(service.unitIds);
+          return (
+            <article class="group flex flex-col rounded-[10px] border border-border bg-white overflow-hidden transition-all duration-200 hover:border-brand-blue/35 hover:shadow-xl">
+              <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                <img
+                  src={withBase(service.image)}
+                  alt={service.imageAlt}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  width="640"
+                  height="400"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="absolute top-3.5 left-3.5 flex h-9 min-w-9 items-center justify-center rounded-[6px] bg-navy text-white font-display text-sm font-bold px-2.5 shadow-md">
                   {service.number}
                 </span>
-                <div>
-                  <p class="font-display text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
+              </div>
+
+              <div class="p-5 sm:p-7 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-blue">
                     {service.category}
+                  </span>
+                  <span class="rounded-[4px] bg-surface border border-border px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
+                    {service.badge}
+                  </span>
+                </div>
+
+                <h3 class="font-display text-xl font-bold text-ink leading-snug group-hover:text-brand-blue transition-colors">
+                  {service.title}
+                </h3>
+                <p class="mt-3 text-sm text-ink-muted leading-relaxed">
+                  {service.summary}
+                </p>
+
+                <ul class="mt-5 space-y-2 pt-5 border-t border-border flex-1">
+                  {service.scopeItems.slice(0, 3).map((item) => (
+                    <li class="flex items-start gap-2 text-[13.5px] text-ink">
+                      <Icon name="check" class="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-5 pt-4 border-t border-border">
+                  <p class="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-ink-muted mb-2">
+                    Unidades asignadas
                   </p>
-                  <span class={`inline-block mt-1 rounded-[4px] px-2 py-0.5 text-[11px] font-semibold ${
+                  <div class="flex flex-wrap gap-1.5">
+                    {assignedUnits.map((unit) => (
+                      <a
+                        href={withBase(`/flota#${unit.id}`)}
+                        class="inline-flex items-center gap-1.5 rounded-[5px] bg-surface border border-border px-2.5 py-1 text-[11px] font-semibold text-ink hover:bg-navy hover:border-navy hover:text-white transition-colors"
+                      >
+                        <Icon name="truck" class="w-3 h-3 text-brand-green" />
+                        <span>{unit.name}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-border flex flex-col sm:flex-row gap-2.5">
+                  <a href={withBase(`/servicios/${service.slug}`)} class="btn-ind btn-ind-green py-3 px-5 text-sm flex-1">
+                    <span>Ver Detalle</span>
+                    <span class="btn-arrow">
+                      <Icon name="arrow-right" class="w-4 h-4" />
+                    </span>
+                  </a>
+                  <a href={withBase(`/contacto?servicio=${service.slug}`)} class="btn-ind btn-ind-outline py-3 px-5 text-sm w-full sm:w-auto">
+                    <span>Cotizar</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUP 2: Servicios Especializados y Asesoría -->
+  <section class="bg-surface border-t border-border section-pad">
+    <div class="container-wide">
+      <div class="max-w-3xl mb-8 sm:mb-12">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green-dark mb-3">
+          Cumplimiento y Valorización
+        </p>
+        <h2 class="font-display text-[28px] sm:text-[42px] font-bold text-ink leading-[1.12]">
+          Servicios Especializados y Asesoría
+        </h2>
+        <p class="mt-3.5 text-base text-ink-muted leading-relaxed">
+          Soluciones tributarias, de economía circular y formación técnica para fortalecer la gestión ambiental de su organización.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        {especializadosServices.map((service) => {
+          const assignedUnits = getFleetUnitsByIds(service.unitIds);
+          return (
+            <article
+              class={`group flex flex-col rounded-[10px] border bg-white overflow-hidden transition-all duration-200 hover:shadow-xl ${
+                service.featured
+                  ? 'border-brand-blue/35'
+                  : 'border-border hover:border-brand-blue/35'
+              }`}
+            >
+              <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                <img
+                  src={withBase(service.image)}
+                  alt={service.imageAlt}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class={`absolute top-3.5 left-3.5 flex h-9 min-w-9 items-center justify-center rounded-[6px] text-white font-display text-sm font-bold px-2.5 shadow-md ${
+                  service.featured ? 'bg-brand-blue' : 'bg-navy'
+                }`}>
+                  {service.number}
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-7 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-blue">
+                    {service.category}
+                  </span>
+                  <span class={`rounded-[4px] px-2 py-0.5 text-[11px] font-semibold ${
                     service.featured
                       ? 'bg-brand-blue text-white'
                       : 'bg-surface border border-border text-ink-muted'
@@ -52,38 +181,62 @@ import { withBase } from '../utils/url';
                     {service.badge}
                   </span>
                 </div>
+
+                <h3 class="font-display text-xl font-bold text-ink leading-snug group-hover:text-brand-blue transition-colors">
+                  {service.title}
+                </h3>
+                <p class="mt-3 text-sm text-ink-muted leading-relaxed">
+                  {service.summary}
+                </p>
+
+                <ul class="mt-5 space-y-2 pt-5 border-t border-border flex-1">
+                  {service.scopeItems.slice(0, 3).map((item) => (
+                    <li class="flex items-start gap-2 text-[13.5px] text-ink">
+                      <Icon name="check" class="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-5 pt-4 border-t border-border">
+                  <p class="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-ink-muted mb-2">
+                    Soporte operativo
+                  </p>
+                  <div class="flex flex-wrap gap-1.5">
+                    {assignedUnits.length > 0 ? (
+                      assignedUnits.map((unit) => (
+                        <a
+                          href={withBase(`/flota#${unit.id}`)}
+                          class="inline-flex items-center gap-1.5 rounded-[5px] bg-surface border border-border px-2.5 py-1 text-[11px] font-semibold text-ink hover:bg-navy hover:border-navy hover:text-white transition-colors"
+                        >
+                          <Icon name="truck" class="w-3 h-3 text-brand-green" />
+                          <span>{unit.name}</span>
+                        </a>
+                      ))
+                    ) : (
+                      <span class="inline-flex items-center gap-1.5 rounded-[5px] bg-surface border border-border px-2.5 py-1 text-[11px] font-semibold text-ink-muted">
+                        <Icon name="users" class="w-3 h-3 text-brand-blue" />
+                        <span>Ejecución presencial / asesoría</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-border flex flex-col sm:flex-row gap-2.5">
+                  <a href={withBase(`/servicios/${service.slug}`)} class="btn-ind btn-ind-green py-3 px-5 text-sm flex-1">
+                    <span>Ver Detalle</span>
+                    <span class="btn-arrow">
+                      <Icon name="arrow-right" class="w-4 h-4" />
+                    </span>
+                  </a>
+                  <a href={withBase(`/contacto?servicio=${service.slug}`)} class="btn-ind btn-ind-outline py-3 px-5 text-sm w-full sm:w-auto">
+                    <span>Cotizar</span>
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-[26px] font-bold text-ink leading-snug group-hover:text-brand-blue transition-colors">
-              {service.title}
-            </h2>
-            <p class="mt-3.5 text-[15px] text-ink-muted leading-relaxed">
-              {service.brochureText}
-            </p>
-
-            <ul class="mt-6 space-y-2.5 pt-6 border-t border-border flex-1">
-              {service.scopeItems.slice(0, 3).map((item) => (
-                <li class="flex items-start gap-2.5 text-sm text-ink">
-                  <Icon name="check" class="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div class="mt-8 pt-6 border-t border-border flex flex-wrap gap-3">
-              <a href={withBase(`/servicios/${service.slug}`)} class="btn-ind btn-ind-green py-3.5 px-6">
-                <span>Ver Detalle</span>
-                <span class="btn-arrow">
-                  <Icon name="arrow-right" class="w-4 h-4" />
-                </span>
-              </a>
-              <a href={withBase(`/contacto?servicio=${service.slug}`)} class="btn-ind btn-ind-outline py-3.5 px-6">
-                <span>Cotizar</span>
-              </a>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>

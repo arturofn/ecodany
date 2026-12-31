@@ -2,109 +2,106 @@
 import { services } from '../data/services';
 import Icon from './Icon.astro';
 import { withBase } from '../utils/url';
+
+const loopedServices = [0, 1, 2].flatMap((copyIndex) =>
+  services.map((service) => ({ service, copyIndex }))
+);
 ---
 
-<!-- 25% Left Intro + 75% Right Horizontal Services Carousel (shows 3 full + ~half of 4th card) -->
+<!-- Full-width header + infinite horizontal services carousel (3 full cards + ~half of the 4th card) -->
 <section class="bg-white section-pad overflow-hidden">
-  <div class="container-xl">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <!-- Left Column (25%) -->
-      <div class="lg:col-span-3 flex flex-col justify-between gap-8 lg:pt-4 reveal-on-scroll">
-        <div>
-          <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green-dark mb-3">
-            Nuestros Servicios
-          </p>
-          <h2 class="font-display text-3xl sm:text-[2.5rem] font-bold text-ink leading-[1.12]">
-            Soluciones de Gestión Ambiental
-          </h2>
-          <p class="mt-4 text-[15px] text-ink-muted leading-relaxed">
-            Seis líneas operativas diseñadas para industrias, almacenes y sedes corporativas en Lima.
-          </p>
-        </div>
-
-        <div class="space-y-5">
-          <div class="flex items-center gap-3">
-            <button
-              type="button"
-              id="srv-prev"
-              aria-label="Servicio anterior"
-              class="flex h-12 w-12 items-center justify-center rounded-[6px] border border-border bg-surface text-ink hover:bg-navy hover:border-navy hover:text-white transition-colors cursor-pointer"
-            >
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12H5" />
-                <path d="m12 19-7-7 7-7" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              id="srv-next"
-              aria-label="Siguiente servicio"
-              class="flex h-12 w-12 items-center justify-center rounded-[6px] border border-border bg-surface text-ink hover:bg-brand-green hover:border-brand-green hover:text-white transition-colors cursor-pointer"
-            >
-              <Icon name="arrow-right" class="w-5 h-5" />
-            </button>
-          </div>
-          <a
-            href={withBase('/servicios')}
-            class="inline-flex items-center gap-2 font-display text-sm font-bold text-brand-blue hover:text-navy transition-colors"
-          >
-            <span>Ver los 6 servicios</span>
-            <Icon name="arrow-right" class="w-4 h-4" />
-          </a>
-        </div>
+  <div class="container-wide">
+    <!-- Top Header Row -->
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 sm:gap-6 mb-8 sm:mb-12 reveal-on-scroll">
+      <div class="max-w-2xl">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green-dark mb-3">
+          Nuestros Servicios
+        </p>
+        <h2 class="font-display text-[28px] sm:text-[42px] font-bold text-ink leading-[1.12]">
+          Soluciones de Gestión Ambiental
+        </h2>
+        <p class="mt-3 sm:mt-3.5 text-[15px] sm:text-[15.5px] text-ink-muted leading-relaxed">
+          Seis líneas operativas diseñadas para industrias, edificios y sedes corporativas en Lima.
+        </p>
       </div>
 
-      <!-- Right Column (75% Horizontal Slider bleeding slightly right so 4th card peeks) -->
-      <div class="lg:col-span-9 min-w-0 xl:-mr-8">
-        <div
-          id="services-track"
-          class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-2 pr-8"
+      <div class="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto shrink-0">
+        <a
+          href={withBase('/servicios')}
+          class="inline-flex items-center gap-2 font-display text-sm font-bold text-brand-blue hover:text-navy transition-colors whitespace-nowrap"
         >
-          {services.map((service) => (
-            <article class="group snap-start shrink-0 w-[82%] sm:w-[44%] lg:w-[36%] xl:w-[26.8%] min-w-[260px] flex flex-col rounded-[10px] border border-border bg-surface overflow-hidden transition-all duration-200 hover:border-slate-300 hover:shadow-lg">
-              <div class="relative aspect-[16/10] bg-slate-200 overflow-hidden">
-                <img
-                  src={withBase(service.image)}
-                  alt={service.imageAlt}
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  width="640"
-                  height="400"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
+          <span>Ver los 6 servicios</span>
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </a>
 
-              <div class="p-6 sm:p-7 bg-surface flex-1 flex flex-col">
-                <p class="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-green-dark mb-2">
-                  {service.category}
-                </p>
-                <h3 class="font-display text-[20px] font-bold text-ink leading-[1.28] group-hover:text-brand-blue transition-colors">
-                  {service.title}
-                </h3>
-                <p class="mt-3 text-[14.5px] text-ink-muted leading-relaxed flex-1">
-                  {service.summary}
-                </p>
-
-                <div class="mt-6 pt-5 border-t border-slate-200/80 flex items-center justify-between gap-3">
-                  <a
-                    href={withBase(`/servicios/${service.slug}`)}
-                    class="font-display text-sm font-semibold text-ink group-hover:text-brand-blue transition-colors"
-                  >
-                    Ver Detalle
-                  </a>
-                  <a
-                    href={withBase(`/servicios/${service.slug}`)}
-                    aria-label={`Ir a ${service.title}`}
-                    class="flex h-10 w-10 items-center justify-center rounded-[6px] bg-white border border-border text-ink group-hover:bg-brand-green group-hover:border-brand-green group-hover:text-white transition-colors"
-                  >
-                    <Icon name="arrow-right" class="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="srv-prev"
+            aria-label="Servicio anterior"
+            class="flex h-11 w-11 items-center justify-center rounded-[6px] border border-border bg-surface text-ink hover:bg-navy hover:border-navy hover:text-white transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="srv-next"
+            aria-label="Siguiente servicio"
+            class="flex h-11 w-11 items-center justify-center rounded-[6px] border border-border bg-surface text-ink hover:bg-brand-green hover:border-brand-green hover:text-white transition-colors cursor-pointer"
+          >
+            <Icon name="arrow-right" class="w-5 h-5" />
+          </button>
         </div>
       </div>
+    </div>
+
+    <!-- Full-Width Infinite Horizontal Carousel -->
+    <div
+      id="services-track"
+      class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-3 cursor-grab active:cursor-grabbing select-none"
+    >
+      {loopedServices.map(({ service, copyIndex }) => {
+        const isClone = copyIndex !== 1;
+        return (
+          <a
+            href={withBase(`/servicios/${service.slug}`)}
+            aria-hidden={isClone ? 'true' : undefined}
+            tabindex={isClone ? -1 : undefined}
+            draggable="false"
+            class="group snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[27.2%] min-w-[260px] flex flex-col rounded-[10px] border border-border bg-white overflow-hidden transition-all duration-200 hover:border-slate-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+          >
+            <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+              <img
+                src={withBase(service.image)}
+                alt={isClone ? '' : service.imageAlt}
+                draggable="false"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                width="640"
+                height="400"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+
+            <div class="p-5 sm:p-6 flex-1 flex flex-col bg-white">
+              <h3 class="font-display text-lg sm:text-[19px] font-bold text-ink leading-snug group-hover:text-brand-blue transition-colors">
+                {service.title}
+              </h3>
+              <p class="mt-2.5 text-sm text-ink-muted leading-relaxed line-clamp-2 flex-1">
+                {service.summary}
+              </p>
+
+              <span class="mt-5 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-brand-blue group-hover:text-navy transition-colors">
+                <span>Ver detalle</span>
+                <Icon name="arrow-right" class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
+              </span>
+            </div>
+          </a>
+        );
+      })}
     </div>
   </div>
 </section>
@@ -113,17 +110,175 @@ import { withBase } from '../utils/url';
   const track = document.getElementById('services-track');
   const prevBtn = document.getElementById('srv-prev');
   const nextBtn = document.getElementById('srv-next');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const getStep = () => {
-    const firstCard = track?.querySelector('article');
-    return firstCard ? firstCard.getBoundingClientRect().width + 24 : 320;
-  };
+  if (track) {
+    const cards = Array.from(track.querySelectorAll<HTMLAnchorElement>('a'));
+    const servicesCount = Math.floor(cards.length / 3);
 
-  prevBtn?.addEventListener('click', () => {
-    track?.scrollBy({ left: -getStep(), behavior: 'smooth' });
-  });
+    const getSetWidth = () => {
+      if (servicesCount <= 0 || !cards[servicesCount] || !cards[0]) return 0;
+      return cards[servicesCount].offsetLeft - cards[0].offsetLeft;
+    };
 
-  nextBtn?.addEventListener('click', () => {
-    track?.scrollBy({ left: getStep(), behavior: 'smooth' });
-  });
+    const getStep = () => {
+      if (!cards[1] || !cards[0]) return 360;
+      return cards[1].offsetLeft - cards[0].offsetLeft;
+    };
+
+    const jumpTo = (x: number) => {
+      track.style.scrollSnapType = 'none';
+      track.scrollLeft = x;
+      void track.offsetWidth;
+      track.style.scrollSnapType = '';
+    };
+
+    const normalizeLoop = () => {
+      const setWidth = getSetWidth();
+      if (setWidth <= 0) return;
+      if (track.scrollLeft < setWidth * 0.5) {
+        jumpTo(track.scrollLeft + setWidth);
+      } else if (track.scrollLeft >= setWidth * 1.5) {
+        jumpTo(track.scrollLeft - setWidth);
+      }
+    };
+
+    const stepScroll = (dir: -1 | 1) => {
+      const setWidth = getSetWidth();
+      if (setWidth > 0) {
+        if (dir < 0 && track.scrollLeft < setWidth * 0.6) {
+          jumpTo(track.scrollLeft + setWidth);
+        } else if (dir > 0 && track.scrollLeft > setWidth * 1.6) {
+          jumpTo(track.scrollLeft - setWidth);
+        }
+      }
+      track.scrollBy({
+        left: dir * getStep(),
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+    };
+
+    // Start positioned at the first real card of the middle set
+    const initPosition = () => {
+      const setWidth = getSetWidth();
+      if (setWidth > 0) jumpTo(setWidth);
+    };
+
+    requestAnimationFrame(initPosition);
+
+    let scrollTimer: number | undefined;
+    let isMouseDown = false;
+    let hasDragged = false;
+    let suppressClick = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    const DRAG_THRESHOLD = 6;
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (isMouseDown) return;
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(normalizeLoop, 120);
+      },
+      { passive: true }
+    );
+
+    if ('onscrollend' in window) {
+      track.addEventListener('scrollend', () => {
+        if (!isMouseDown) normalizeLoop();
+      });
+    }
+
+    // Desktop mouse click-and-drag support with mid-drag infinite wrap
+    track.addEventListener('pointerdown', (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      normalizeLoop();
+      isMouseDown = true;
+      hasDragged = false;
+      startX = e.clientX;
+      startScrollLeft = track.scrollLeft;
+      track.style.scrollSnapType = 'none';
+    });
+
+    window.addEventListener('pointermove', (e: PointerEvent) => {
+      if (!isMouseDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) >= DRAG_THRESHOLD) {
+        hasDragged = true;
+      }
+      if (!hasDragged) return;
+
+      track.scrollLeft = startScrollLeft - dx;
+
+      const setWidth = getSetWidth();
+      if (setWidth > 0) {
+        if (track.scrollLeft < setWidth * 0.35) {
+          track.scrollLeft += setWidth;
+          startScrollLeft += setWidth;
+        } else if (track.scrollLeft > setWidth * 1.65) {
+          track.scrollLeft -= setWidth;
+          startScrollLeft -= setWidth;
+        }
+      }
+    });
+
+    const endMouseDrag = () => {
+      if (!isMouseDown) return;
+      isMouseDown = false;
+      track.style.scrollSnapType = '';
+
+      if (hasDragged) {
+        suppressClick = true;
+        window.setTimeout(() => {
+          suppressClick = false;
+        }, 0);
+
+        const step = getStep();
+        if (step > 0) {
+          const target = Math.round(track.scrollLeft / step) * step;
+          track.scrollTo({
+            left: target,
+            behavior: reduceMotion ? 'auto' : 'smooth',
+          });
+        }
+
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(normalizeLoop, 320);
+      }
+    };
+
+    window.addEventListener('pointerup', endMouseDrag);
+    window.addEventListener('pointercancel', endMouseDrag);
+
+    track.addEventListener(
+      'click',
+      (e: MouseEvent) => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressClick = false;
+        }
+      },
+      true
+    );
+
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        const setWidth = getSetWidth();
+        if (setWidth <= 0) return;
+        const step = getStep();
+        if (step <= 0) return;
+        const normalizedIndex =
+          ((Math.round((track.scrollLeft - setWidth) / step) % servicesCount) + servicesCount) %
+          servicesCount;
+        jumpTo(setWidth + normalizedIndex * step);
+      }, 100);
+    });
+
+    prevBtn?.addEventListener('click', () => stepScroll(-1));
+    nextBtn?.addEventListener('click', () => stepScroll(1));
+  }
 </script>

@@ -4,11 +4,10 @@ import TextMarquee from '../components/TextMarquee.astro';
 import ServicesCarousel from '../components/ServicesCarousel.astro';
 import ProcessSection from '../components/ProcessSection.astro';
 import ClientsSection from '../components/ClientsSection.astro';
-import FleetCard from '../components/FleetCard.astro';
+import FleetShowcase from '../components/FleetShowcase.astro';
 import FaqQuoteSection from '../components/FaqQuoteSection.astro';
 import Icon from '../components/Icon.astro';
 import { company } from '../data/company';
-import { fleetUnits } from '../data/fleet';
 import { withBase } from '../utils/url';
 
 const features = [
@@ -64,35 +63,39 @@ const whyItems = [
   transparentHeader
 >
   <!-- 1. FULL-BLEED ATMOSPHERIC HERO (~88vh, Transparent Header Transitions to Solid Navy on Scroll) -->
-  <section class="relative min-h-[84vh] lg:min-h-[88vh] flex items-center bg-navy-deep overflow-hidden">
+  <section class="relative min-h-[76svh] sm:min-h-[84vh] lg:min-h-[88vh] flex items-center bg-navy-deep overflow-hidden">
     <img
-      src={withBase('/images/hero-operations.png')}
-      alt="Flota operativa blanca de Ecodany S.A.C."
-      class="absolute inset-0 w-full h-full object-cover object-center"
-      width="1600"
-      height="900"
+      src={withBase('/images/fleet-real/01-foton-edificio-corporativo.jpg')}
+      alt="Furgón cerrado de Ecodany S.A.C. en operación con conos de seguridad frente a edificio corporativo"
+      class="absolute inset-0 w-full h-full object-cover object-[65%_62%]"
+      width="1152"
+      height="864"
     />
     <div
-      class="absolute inset-0 bg-gradient-to-r from-[#071632]/92 via-[#0A1F44]/74 to-[#0A1F44]/38"
+      class="absolute inset-0 bg-[#071632]/45 lg:bg-transparent"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-[#071632]/92 via-[#0A1F44]/68 to-[#0A1F44]/20"
       aria-hidden="true"
     ></div>
 
-    <div class="relative z-10 w-full container-wide pt-36 pb-20 lg:pt-44 lg:pb-24">
+    <div class="relative z-10 w-full container-wide pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-44 lg:pb-24">
       <div class="max-w-3xl">
-        <span class="inline-flex items-center gap-2 rounded-[5px] bg-navy-deep/80 border border-white/25 px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-white mb-7">
+        <span class="inline-flex items-center gap-2 rounded-[5px] bg-navy-deep/80 border border-white/25 px-3.5 py-1.5 sm:px-4 sm:py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white mb-5 sm:mb-7">
           <span class="h-2 w-2 rounded-full bg-brand-green shrink-0"></span>
           <span>Soluciones Ambientales Corporativas · Perú</span>
         </span>
 
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-[72px] font-bold text-white leading-[1.04] tracking-[-0.025em]">
+        <h1 class="font-display text-[32px] sm:text-5xl lg:text-[72px] font-bold text-white leading-[1.08] lg:leading-[1.04] tracking-[-0.025em]">
           Gestión Integral de Residuos Sólidos y Líquidos
         </h1>
 
-        <p class="mt-6 text-base sm:text-lg lg:text-[19px] text-slate-200 leading-[1.65] max-w-2xl">
+        <p class="mt-5 sm:mt-6 text-[15px] sm:text-lg lg:text-[19px] text-slate-200 leading-[1.6] sm:leading-[1.65] max-w-2xl">
           En <strong class="text-white font-semibold">{company.name}</strong> protegemos el medio ambiente y respaldamos la continuidad operativa de su empresa con estricto respeto por la normativa nacional.
         </p>
 
-        <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+        <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
           <a href={withBase('/contacto')} class="btn-ind btn-ind-green">
             <span>Solicitar Cotización</span>
             <span class="btn-arrow">
@@ -108,20 +111,20 @@ const whyItems = [
   </section>
 
   <!-- 2. 3-COLUMN FEATURES INTRO STRIP (Industrie "Powering Better Logistics") -->
-  <section class="bg-white py-20 lg:py-24">
+  <section class="bg-white py-14 sm:py-20 lg:py-24">
     <div class="container-wide">
-      <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 reveal-on-scroll">
         <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-3">
           Nuestro Enfoque
         </p>
-        <h2 class="font-display text-3xl sm:text-[42px] font-bold text-ink leading-[1.12]">
+        <h2 class="font-display text-[28px] sm:text-[42px] font-bold text-ink leading-[1.12]">
           Impulsando una Gestión Ambiental Responsable
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7">
         {features.map((feat) => (
-          <article class="reveal-on-scroll rounded-[10px] bg-surface border border-black/[0.06] p-8 sm:p-10 transition-all duration-200 hover:bg-white hover:border-brand-blue/30 hover:shadow-lg">
+          <article class="reveal-on-scroll rounded-[10px] bg-surface border border-black/[0.06] p-6 sm:p-8 lg:p-10 transition-all duration-200 hover:bg-white hover:border-brand-blue/30 hover:shadow-lg">
             <span class="flex h-13 w-13 items-center justify-center rounded-[8px] bg-white border border-border text-brand-blue mb-6">
               <Icon name={feat.icon} class="w-6 h-6" />
             </span>
@@ -148,7 +151,7 @@ const whyItems = [
           <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green-dark mb-3">
             Quiénes Somos
           </p>
-          <h2 class="font-display text-3xl sm:text-[46px] font-bold text-ink leading-[1.1]">
+          <h2 class="font-display text-[28px] sm:text-[46px] font-bold text-ink leading-[1.1]">
             Empresa Peruana Comprometida con el Medio Ambiente
           </h2>
           <p class="mt-6 text-base text-ink-muted leading-[1.75]">
@@ -169,8 +172,8 @@ const whyItems = [
             ))}
           </div>
 
-          <div class="mt-10">
-            <a href={withBase('/nosotros')} class="btn-ind btn-ind-blue">
+          <div class="mt-8 sm:mt-10">
+            <a href={withBase('/nosotros')} class="btn-ind btn-ind-blue w-full sm:w-auto">
               <span>Conocer Más</span>
               <span class="btn-arrow">
                 <Icon name="arrow-right" class="w-4 h-4" />
@@ -180,24 +183,24 @@ const whyItems = [
         </div>
 
         <!-- Layered Photo Stack with Signature Chamfered Cut -->
-        <div class="lg:col-span-6 relative pb-12 sm:pb-14 reveal-on-scroll">
-          <div class="rounded-[10px] overflow-hidden border border-border bg-slate-200 aspect-[16/11] w-[88%] ml-auto">
+        <div class="lg:col-span-6 relative pb-4 sm:pb-12 lg:pb-14 reveal-on-scroll">
+          <div class="rounded-[10px] overflow-hidden border border-border bg-slate-200 aspect-[16/11] w-[92%] sm:w-[88%] ml-auto">
             <img
-              src={withBase('/images/fleet-compactador.png')}
-              alt="Camión compactador de Ecodany S.A.C."
+              src={withBase('/images/fleet-real/08-hyundai-sede-corporativa.jpg')}
+              alt="Unidad cerrada Hyundai y equipo operativo de Ecodany S.A.C. en sede corporativa"
               class="w-full h-full object-cover"
-              width="800"
-              height="550"
+              width="1024"
+              height="576"
             />
           </div>
 
-          <div class="w-[62%] sm:w-[58%] aspect-[4/3] -mt-28 sm:-mt-36 relative z-10 clip-chamfer bg-white p-1.5 shadow-xl">
+          <div class="w-[64%] sm:w-[58%] aspect-[4/3] -mt-16 sm:-mt-28 lg:-mt-36 relative z-10 clip-chamfer bg-white p-1.5 shadow-xl">
             <img
-              src={withBase('/images/about-team.png')}
-              alt="Especialistas ambientales de Ecodany S.A.C."
+              src={withBase('/images/fleet-real/10-hino-garita-tres-cuartos.jpg')}
+              alt="Unidad cerrada de Ecodany S.A.C. en control de ingreso a planta industrial"
               class="w-full h-full object-cover clip-chamfer"
-              width="600"
-              height="450"
+              width="1400"
+              height="788"
             />
           </div>
 
@@ -227,15 +230,15 @@ const whyItems = [
           <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green mb-3">
             Por Qué Elegir Ecodany
           </p>
-          <h2 class="font-display text-3xl sm:text-[46px] font-bold text-white leading-[1.1]">
+          <h2 class="font-display text-[28px] sm:text-[46px] font-bold text-white leading-[1.1]">
             Su Socio Confiable en Gestión de Residuos
           </h2>
 
-          <div class="mt-9 space-y-4">
+          <div class="mt-7 sm:mt-9 space-y-3.5 sm:space-y-4">
             {whyItems.map((item) => (
               <a
                 href={withBase(item.href)}
-                class="group flex items-start gap-4 rounded-[10px] border border-white/12 bg-white/[0.04] p-6 transition-colors hover:bg-white/[0.09] hover:border-brand-green/50"
+                class="group flex items-start gap-4 rounded-[10px] border border-white/12 bg-white/[0.04] p-5 sm:p-6 transition-colors hover:bg-white/[0.09] hover:border-brand-green/50"
               >
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] bg-brand-green/20 text-brand-green group-hover:bg-brand-green group-hover:text-white transition-colors">
                   <Icon name={item.icon} class="w-5.5 h-5.5" />
@@ -254,13 +257,13 @@ const whyItems = [
         </div>
 
         <div class="lg:col-span-6 reveal-on-scroll">
-          <div class="rounded-[10px] overflow-hidden border border-white/15 aspect-[4/4] sm:aspect-[5/4] lg:aspect-[11/12] bg-navy-deep">
+          <div class="rounded-[10px] overflow-hidden border border-white/15 aspect-[4/3] sm:aspect-[5/4] lg:aspect-[11/12] bg-navy-deep">
             <img
-              src={withBase('/images/fleet-furgon.png')}
-              alt="Furgón cerrado para operaciones de Ecodany S.A.C."
-              class="w-full h-full object-cover"
-              width="800"
-              height="870"
+              src={withBase('/images/fleet-real/04-hyundai-edificio-corporativo.jpg')}
+              alt="Unidad cerrada Hyundai de Ecodany S.A.C. estacionada con señalización preventiva"
+              class="w-full h-full object-cover object-[44%_center]"
+              width="1152"
+              height="864"
             />
           </div>
         </div>
@@ -271,35 +274,8 @@ const whyItems = [
     <ClientsSection dark compact />
   </section>
 
-  <!-- 8. FLEET SHOWCASE (Industrie "Latest Projects" Tall Overlay Cards) -->
-  <section class="bg-white section-pad">
-    <div class="container-wide">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 reveal-on-scroll">
-        <div class="max-w-2xl">
-          <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-3">
-            Nuestra Flota
-          </p>
-          <h2 class="font-display text-3xl sm:text-[46px] font-bold text-ink leading-[1.1]">
-            Unidades Preparadas para Cada Operación
-          </h2>
-        </div>
-        <a href={withBase('/flota')} class="btn-ind btn-ind-outline shrink-0">
-          <span>Ver Toda la Flota</span>
-          <span class="btn-arrow">
-            <Icon name="arrow-right" class="w-4 h-4" />
-          </span>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-        {fleetUnits.map((unit) => (
-          <div class="reveal-on-scroll">
-            <FleetCard unit={unit} overlayStyle ctaHref="/flota" />
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- 8. FLEET SHOWCASE (Interactive 50/50 Split: Selectable Rows + Clean Photo Stage) -->
+  <FleetShowcase />
 
   <!-- 9. FAQ SPLIT + FLOATING DARK NAVY WHATSAPP FORM OVER RIGHT PHOTO BLEED -->
   <FaqQuoteSection />

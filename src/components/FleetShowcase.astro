@@ -1,0 +1,448 @@
+---
+import { fleetUnits } from '../data/fleet';
+import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
+---
+
+<!-- Interactive 50/50 Fleet Showcase: Thumbnailed rows + pausable auto-advance + 1/3 stage controls -->
+<section class="bg-white section-pad" data-fleet-showcase>
+  <div class="container-wide">
+    <!-- Top Header Row -->
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 sm:gap-6 mb-8 sm:mb-12 reveal-on-scroll">
+      <div class="max-w-2xl">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-3">
+          Nuestra Flota
+        </p>
+        <h2 class="font-display text-[28px] sm:text-[44px] font-bold text-ink leading-[1.1]">
+          Unidades Especializadas para Cada Servicio
+        </h2>
+        <p class="mt-3 sm:mt-3.5 text-[15px] sm:text-base text-ink-muted leading-relaxed">
+          Seleccione una unidad para ver su función y los servicios que cubre.
+        </p>
+      </div>
+      <a href={withBase('/flota')} class="btn-ind btn-ind-outline w-full sm:w-auto shrink-0">
+        <span>Ver Detalle de Flota</span>
+        <span class="btn-arrow">
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </span>
+      </a>
+    </div>
+
+    <!-- 50/50 Interactive Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-stretch">
+      <!-- Left Selector Column -->
+      <div class="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-3.5 reveal-on-scroll" data-fleet-selector>
+        {fleetUnits.map((unit, idx) => {
+          const isActive = idx === 0;
+          return (
+            <div
+              class={`accordion-item relative rounded-[10px] border transition-all duration-200 overflow-hidden ${
+                isActive
+                  ? 'bg-navy border-navy border-l-4 border-l-brand-green text-white shadow-xl'
+                  : 'bg-surface border-border text-ink hover:bg-white hover:border-brand-blue/35'
+              }`}
+              data-fleet-item
+              data-unit-id={unit.id}
+              data-badge={unit.highlightBadge}
+              data-open={isActive ? 'true' : 'false'}
+            >
+              <button
+                type="button"
+                data-fleet-trigger
+                aria-expanded={isActive ? 'true' : 'false'}
+                class="w-full flex items-center gap-3 sm:gap-4 px-4 py-3.5 sm:px-6 sm:py-5 text-left cursor-pointer"
+              >
+                <img
+                  src={withBase(unit.image)}
+                  alt=""
+                  data-fleet-thumb
+                  width="96"
+                  height="72"
+                  loading="eager"
+                  decoding="async"
+                  class={`w-14 h-11 sm:w-16 sm:h-12 rounded-[6px] object-cover shrink-0 border transition-colors ${unit.imageClass ?? 'object-center'} ${
+                    isActive ? 'border-white/25' : 'border-border'
+                  }`}
+                />
+
+                <div class="min-w-0 flex-1">
+                  <p
+                    data-fleet-category
+                    class={`font-display text-[11px] font-bold uppercase tracking-[0.14em] transition-colors truncate ${
+                      isActive ? 'text-[#8CE050]' : 'text-brand-blue'
+                    }`}
+                  >
+                    {unit.category}
+                  </p>
+                  <h3
+                    data-fleet-title
+                    class={`font-display text-lg sm:text-xl font-bold leading-snug mt-0.5 transition-colors ${
+                      isActive ? 'text-white' : 'text-ink'
+                    }`}
+                  >
+                    {unit.name}
+                  </h3>
+                </div>
+
+                <span
+                  data-fleet-arrow
+                  class={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border transition-all duration-200 ${
+                    isActive
+                      ? 'bg-brand-green border-brand-green text-white rotate-90'
+                      : 'bg-white border-border text-ink-muted'
+                  }`}
+                >
+                  <Icon name="chevron-right" class="w-4 h-4" />
+                </span>
+              </button>
+
+              <div class="accordion-panel">
+                <div>
+                  <div class="px-4 sm:px-6 pb-5 sm:pb-6 pt-1 space-y-4">
+                    <p class="text-sm text-slate-200 leading-relaxed">
+                      {unit.shortSummary}
+                    </p>
+
+                    <div class="pt-4 border-t border-white/15">
+                      <p class="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300 mb-2.5">
+                        Servicios que cubre
+                      </p>
+                      <div class="flex flex-wrap gap-2">
+                        {unit.coveredServices.map((srv) => (
+                          <a
+                            href={withBase(`/servicios/${srv.slug}`)}
+                            class="inline-flex items-center rounded-[5px] bg-white/12 border border-white/20 px-2.5 py-1 text-xs font-medium text-white hover:bg-brand-green hover:border-brand-green transition-colors"
+                          >
+                            {srv.label}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+
+                    <a
+                      href={withBase(`/flota#${unit.id}`)}
+                      class="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-[#8CE050] hover:text-white transition-colors pt-1"
+                    >
+                      <span>Ver detalle de unidad</span>
+                      <Icon name="arrow-right" class="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thin bottom auto-advance progress bar (visible only on active item) -->
+              <div
+                data-fleet-progress-wrap
+                aria-hidden="true"
+                class={`h-[3px] w-full bg-white/15 ${isActive ? 'block' : 'hidden'}`}
+              >
+                <div
+                  data-fleet-progress
+                  class="h-full bg-brand-green origin-left"
+                  style="width: 0%;"
+                ></div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- Right Large Unobstructed Photo Stage -->
+      <div class="lg:col-span-7 order-1 lg:order-2 reveal-on-scroll">
+        <div class="relative rounded-[12px] overflow-hidden border border-border bg-slate-100 aspect-[4/3] lg:aspect-auto lg:min-h-[470px] lg:h-full">
+          {fleetUnits.map((unit, idx) => {
+            const isActive = idx === 0;
+            return (
+              <img
+                src={withBase(unit.image)}
+                alt={unit.imageAlt}
+                data-fleet-stage-img={unit.id}
+                class={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${unit.imageClass ?? 'object-center'} ${
+                  isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                }`}
+                width="960"
+                height="720"
+                loading="eager"
+                decoding="async"
+              />
+            );
+          })}
+
+          <!-- Top-left clean attribute pill -->
+          <span class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 inline-flex items-center gap-2 rounded-[6px] bg-navy/90 backdrop-blur-xs border border-white/15 px-2.5 sm:px-3.5 py-1 sm:py-1.5 font-display text-[11px] sm:text-xs font-semibold text-white shadow-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-green shrink-0" aria-hidden="true"></span>
+            <span data-fleet-stage-badge>{fleetUnits[0].highlightBadge}</span>
+          </span>
+
+          <!-- Bottom-right 1 / 3 prev/next navigation pill -->
+          <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 inline-flex items-center gap-1 rounded-[8px] bg-navy/90 backdrop-blur-xs border border-white/15 p-1 shadow-lg">
+            <button
+              type="button"
+              data-fleet-prev
+              aria-label="Unidad anterior"
+              class="flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-[5px] text-white/90 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+
+            <span
+              data-fleet-counter
+              aria-live="polite"
+              class="min-w-[2.75rem] text-center font-display text-xs font-bold tracking-[0.06em] text-white tabular-nums select-none"
+            >
+              1 / {fleetUnits.length}
+            </span>
+
+            <button
+              type="button"
+              data-fleet-next
+              aria-label="Siguiente unidad"
+              class="flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-[5px] text-white/90 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const showcase = document.querySelector<HTMLElement>('[data-fleet-showcase]');
+  const selector = showcase?.querySelector<HTMLElement>('[data-fleet-selector]');
+  const stageBadge = showcase?.querySelector<HTMLElement>('[data-fleet-stage-badge]');
+  const counterEl = showcase?.querySelector<HTMLElement>('[data-fleet-counter]');
+  const prevBtn = showcase?.querySelector<HTMLButtonElement>('[data-fleet-prev]');
+  const nextBtn = showcase?.querySelector<HTMLButtonElement>('[data-fleet-next]');
+  const stageImages = showcase
+    ? Array.from(showcase.querySelectorAll<HTMLImageElement>('[data-fleet-stage-img]'))
+    : [];
+
+  if (showcase && selector && stageImages.length > 0) {
+    const items = Array.from(selector.querySelectorAll<HTMLElement>('[data-fleet-item]'));
+    const total = items.length;
+    const AUTO_DURATION = 5500;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let activeIndex = 0;
+    let isInView = false;
+    let isPaused = false;
+    let userInteracted = false;
+    let elapsed = 0;
+    let lastTimestamp: number | null = null;
+    let rafId: number | null = null;
+
+    const getActiveProgressBar = () =>
+      items[activeIndex]?.querySelector<HTMLElement>('[data-fleet-progress]') ?? null;
+
+    const setProgressWidth = (percent: number) => {
+      const bar = getActiveProgressBar();
+      if (bar) bar.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+    };
+
+    const activateIndex = (index: number, fromUser = false) => {
+      activeIndex = ((index % total) + total) % total;
+      const target = items[activeIndex];
+      const targetId = target.dataset.unitId;
+      const badgeText = target.dataset.badge ?? '';
+
+      if (fromUser) {
+        userInteracted = true;
+        stopTimer();
+      } else {
+        elapsed = 0;
+        lastTimestamp = null;
+      }
+
+      items.forEach((item, idx) => {
+        const isSelected = idx === activeIndex;
+        item.setAttribute('data-open', isSelected ? 'true' : 'false');
+
+        // Card container styles
+        item.classList.toggle('bg-navy', isSelected);
+        item.classList.toggle('border-navy', isSelected);
+        item.classList.toggle('border-l-4', isSelected);
+        item.classList.toggle('border-l-brand-green', isSelected);
+        item.classList.toggle('text-white', isSelected);
+        item.classList.toggle('shadow-xl', isSelected);
+
+        item.classList.toggle('bg-surface', !isSelected);
+        item.classList.toggle('border-border', !isSelected);
+        item.classList.toggle('text-ink', !isSelected);
+        item.classList.toggle('hover:bg-white', !isSelected);
+        item.classList.toggle('hover:border-brand-blue/35', !isSelected);
+
+        // Trigger aria state
+        const trigger = item.querySelector<HTMLButtonElement>('[data-fleet-trigger]');
+        trigger?.setAttribute('aria-expanded', isSelected ? 'true' : 'false');
+
+        // Thumbnail border contrast
+        const thumb = item.querySelector<HTMLImageElement>('[data-fleet-thumb]');
+        if (thumb) {
+          thumb.classList.toggle('border-white/25', isSelected);
+          thumb.classList.toggle('border-border', !isSelected);
+        }
+
+        // Category label
+        const category = item.querySelector<HTMLElement>('[data-fleet-category]');
+        if (category) {
+          category.classList.toggle('text-[#8CE050]', isSelected);
+          category.classList.toggle('text-brand-blue', !isSelected);
+        }
+
+        // Title
+        const title = item.querySelector<HTMLElement>('[data-fleet-title]');
+        if (title) {
+          title.classList.toggle('text-white', isSelected);
+          title.classList.toggle('text-ink', !isSelected);
+        }
+
+        // Arrow indicator chip
+        const arrow = item.querySelector<HTMLElement>('[data-fleet-arrow]');
+        if (arrow) {
+          arrow.classList.toggle('bg-brand-green', isSelected);
+          arrow.classList.toggle('border-brand-green', isSelected);
+          arrow.classList.toggle('text-white', isSelected);
+          arrow.classList.toggle('rotate-90', isSelected);
+
+          arrow.classList.toggle('bg-white', !isSelected);
+          arrow.classList.toggle('border-border', !isSelected);
+          arrow.classList.toggle('text-ink-muted', !isSelected);
+        }
+
+        // Progress bar visibility and width
+        const progWrap = item.querySelector<HTMLElement>('[data-fleet-progress-wrap]');
+        const progBar = item.querySelector<HTMLElement>('[data-fleet-progress]');
+        if (progWrap) {
+          progWrap.classList.toggle('block', isSelected);
+          progWrap.classList.toggle('hidden', !isSelected);
+        }
+        if (progBar) {
+          progBar.style.width = isSelected && (userInteracted || reduceMotion) ? '100%' : '0%';
+        }
+      });
+
+      // Cross-fade right-side photo stage
+      stageImages.forEach((img) => {
+        const match = img.dataset.fleetStageImg === targetId;
+        img.classList.toggle('opacity-100', match);
+        img.classList.toggle('z-10', match);
+        img.classList.toggle('opacity-0', !match);
+        img.classList.toggle('z-0', !match);
+        img.classList.toggle('pointer-events-none', !match);
+      });
+
+      if (stageBadge && badgeText) {
+        stageBadge.textContent = badgeText;
+      }
+
+      if (counterEl) {
+        counterEl.textContent = `${activeIndex + 1} / ${total}`;
+      }
+    };
+
+    const tick = (timestamp: number) => {
+      if (userInteracted || reduceMotion || !isInView || isPaused) {
+        lastTimestamp = null;
+        rafId = null;
+        return;
+      }
+
+      if (lastTimestamp === null) {
+        lastTimestamp = timestamp;
+      } else {
+        elapsed += timestamp - lastTimestamp;
+        lastTimestamp = timestamp;
+      }
+
+      if (elapsed >= AUTO_DURATION) {
+        activateIndex(activeIndex + 1, false);
+      } else {
+        setProgressWidth((elapsed / AUTO_DURATION) * 100);
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startTimer = () => {
+      if (userInteracted || reduceMotion || !isInView || isPaused || rafId !== null) return;
+      lastTimestamp = null;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const stopTimer = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastTimestamp = null;
+    };
+
+    // Row triggers
+    items.forEach((item, idx) => {
+      const trigger = item.querySelector<HTMLButtonElement>('[data-fleet-trigger]');
+      trigger?.addEventListener('click', () => activateIndex(idx, true));
+
+      item.addEventListener('click', (e) => {
+        const el = e.target as HTMLElement | null;
+        if (el?.closest('a') || el?.closest('[data-fleet-trigger]')) return;
+        if (item.getAttribute('data-open') !== 'true') {
+          activateIndex(idx, true);
+        }
+      });
+    });
+
+    // Stage 1 / 3 prev/next controls
+    prevBtn?.addEventListener('click', () => activateIndex(activeIndex - 1, true));
+    nextBtn?.addEventListener('click', () => activateIndex(activeIndex + 1, true));
+
+    // Hover & focus pause/resume
+    showcase.addEventListener('mouseenter', () => {
+      isPaused = true;
+      stopTimer();
+    });
+    showcase.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startTimer();
+    });
+    showcase.addEventListener('focusin', () => {
+      isPaused = true;
+      stopTimer();
+    });
+    showcase.addEventListener('focusout', (e) => {
+      const nextTarget = e.relatedTarget as Node | null;
+      if (!nextTarget || !showcase.contains(nextTarget)) {
+        isPaused = false;
+        startTimer();
+      }
+    });
+
+    // Run auto-advance only while section is in viewport
+    if (reduceMotion) {
+      setProgressWidth(100);
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isInView = entry.isIntersecting;
+            if (isInView) {
+              startTimer();
+            } else {
+              stopTimer();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      io.observe(showcase);
+    } else {
+      isInView = true;
+      startTimer();
+    }
+  }
+</script>

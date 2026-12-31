@@ -56,16 +56,16 @@ const quickWhatsApp = getWhatsAppUrl(
 
   <!-- Main Nav Bar (Transparent over Hero -> Solid Navy #0A1F44 on Scroll) -->
   <div id="header-main" class="border-b transition-all duration-200">
-    <div class="container-xl h-20 flex items-center justify-between gap-6">
+    <div class="container-xl h-16 sm:h-20 flex items-center justify-between gap-4 sm:gap-6">
       <!-- Brand on Crisp White Badge for Dark Navy Legibility -->
       <a
         href={withBase('/')}
-        class="inline-flex items-center bg-white rounded-[6px] px-3 py-1.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
+        class="inline-flex items-center bg-white rounded-[6px] px-2.5 sm:px-3 py-1.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
       >
         <img
           src={withBase('/images/brand/logo-horizontal.png')}
           alt="Ecodany S.A.C. — Gestión Integral de Residuos"
-          class="h-8 sm:h-9 w-auto object-contain"
+          class="h-7 sm:h-9 w-auto object-contain"
           width="190"
           height="48"
         />
@@ -188,22 +188,22 @@ const quickWhatsApp = getWhatsAppUrl(
 
   <!-- Mobile Drawer -->
   <div id="mobile-menu" class="hidden lg:hidden bg-navy border-b border-white/15 shadow-2xl">
-    <div class="px-5 py-5 space-y-1 max-h-[82vh] overflow-y-auto">
-      <a href={withBase('/')} class={`block px-4 py-3 rounded-[6px] font-display text-sm font-semibold ${isActive('/') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
+    <div class="px-4 py-4 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      <a href={withBase('/')} class={`flex items-center min-h-[44px] px-4 py-2.5 rounded-[6px] font-display text-sm font-semibold ${isActive('/') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
         Inicio
       </a>
-      <a href={withBase('/nosotros')} class={`block px-4 py-3 rounded-[6px] font-display text-sm font-semibold ${isActive('/nosotros') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
+      <a href={withBase('/nosotros')} class={`flex items-center min-h-[44px] px-4 py-2.5 rounded-[6px] font-display text-sm font-semibold ${isActive('/nosotros') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
         Nosotros
       </a>
       <div class="py-1">
-        <a href={withBase('/servicios')} class={`block px-4 py-3 rounded-[6px] font-display text-sm font-semibold ${isActive('/servicios') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
+        <a href={withBase('/servicios')} class={`flex items-center min-h-[44px] px-4 py-2.5 rounded-[6px] font-display text-sm font-semibold ${isActive('/servicios') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
           Servicios
         </a>
-        <div class="pl-4 mt-1 space-y-0.5 border-l border-white/20 ml-5">
+        <div class="pl-3 mt-1 space-y-0.5 border-l border-white/20 ml-5">
           {services.map((service) => (
             <a
               href={withBase(`/servicios/${service.slug}`)}
-              class="flex items-center gap-2.5 px-3 py-2 text-sm text-slate-300 hover:text-white"
+              class="flex items-center min-h-[42px] gap-2.5 px-3 py-2 text-sm text-slate-300 hover:text-white"
             >
               <span class="font-display text-xs font-bold text-brand-green">{service.number}</span>
               <span>{service.shortTitle}</span>
@@ -211,10 +211,10 @@ const quickWhatsApp = getWhatsAppUrl(
           ))}
         </div>
       </div>
-      <a href={withBase('/flota')} class={`block px-4 py-3 rounded-[6px] font-display text-sm font-semibold ${isActive('/flota') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
+      <a href={withBase('/flota')} class={`flex items-center min-h-[44px] px-4 py-2.5 rounded-[6px] font-display text-sm font-semibold ${isActive('/flota') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
         Flota
       </a>
-      <a href={withBase('/contacto')} class={`block px-4 py-3 rounded-[6px] font-display text-sm font-semibold ${isActive('/contacto') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
+      <a href={withBase('/contacto')} class={`flex items-center min-h-[44px] px-4 py-2.5 rounded-[6px] font-display text-sm font-semibold ${isActive('/contacto') ? 'bg-white/10 text-brand-green' : 'text-white hover:bg-white/5'}`}>
         Contacto
       </a>
 
@@ -225,15 +225,24 @@ const quickWhatsApp = getWhatsAppUrl(
             <Icon name="arrow-right" class="w-4 h-4" />
           </span>
         </a>
-        <a
-          href={quickWhatsApp}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-ind btn-ind-ghost-light w-full"
-        >
-          <Icon name="whatsapp" class="w-4 h-4" />
-          <span>WhatsApp {company.phoneDisplay}</span>
-        </a>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a
+            href={company.phoneHref}
+            class="btn-ind btn-ind-ghost-light w-full px-3 text-sm"
+          >
+            <Icon name="phone" class="w-4 h-4 shrink-0" />
+            <span>Llamar</span>
+          </a>
+          <a
+            href={quickWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-ind btn-ind-ghost-light w-full px-3 text-sm"
+          >
+            <Icon name="whatsapp" class="w-4 h-4 shrink-0" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -254,12 +263,30 @@ const quickWhatsApp = getWhatsAppUrl(
   if (btn && menu) {
     const iconOpen = btn.querySelector('[data-icon-open]');
     const iconClose = btn.querySelector('[data-icon-close]');
+    const closeMenu = () => {
+      btn.setAttribute('aria-expanded', 'false');
+      menu.classList.add('hidden');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+    };
     btn.addEventListener('click', () => {
       const expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!expanded));
-      menu.classList.toggle('hidden');
-      iconOpen?.classList.toggle('hidden');
-      iconClose?.classList.toggle('hidden');
+      if (expanded) {
+        closeMenu();
+      } else {
+        btn.setAttribute('aria-expanded', 'true');
+        menu.classList.remove('hidden');
+        iconOpen?.classList.add('hidden');
+        iconClose?.classList.remove('hidden');
+      }
+    });
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+      }
     });
   }
 </script>

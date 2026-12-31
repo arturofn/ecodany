@@ -11,27 +11,27 @@ import { withBase } from '../utils/url';
   <!-- Full-Bleed Right Background Photo -->
   <div class="hidden lg:block absolute inset-y-0 right-0 w-[44%] overflow-hidden" aria-hidden="true">
     <img
-      src={withBase('/images/about-team.png')}
+      src={withBase('/images/fleet-real/06-operacion-planta-epp.jpg')}
       alt=""
       class="w-full h-full object-cover object-center"
-      width="960"
-      height="860"
+      width="1344"
+      height="756"
     />
-    <div class="absolute inset-0 bg-[#0A1F44]/45"></div>
+    <div class="absolute inset-0 bg-[#0A1F44]/55"></div>
   </div>
 
-  <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+  <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
       <!-- Left: FAQ Accordion -->
       <div class="lg:col-span-6 reveal-on-scroll">
         <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-blue mb-3">
           Preguntas Frecuentes
         </p>
-        <h2 class="font-display text-3xl sm:text-[44px] font-bold text-ink leading-[1.1] mb-8">
+        <h2 class="font-display text-[28px] sm:text-[44px] font-bold text-ink leading-[1.1] mb-6 sm:mb-8">
           ¿Tiene Dudas Sobre el Servicio?
         </h2>
 
-        <div class="space-y-3.5" data-accordion-group="faq-home">
+        <div class="space-y-3 sm:space-y-3.5" data-accordion-group="faq-home">
           {faqs.slice(0, 5).map((faq, idx) => {
             const isOpen = idx === 0;
             return (
@@ -42,9 +42,9 @@ import { withBase } from '../utils/url';
                 <button
                   type="button"
                   aria-expanded={isOpen ? 'true' : 'false'}
-                  class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
+                  class="accordion-trigger w-full flex items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 text-left cursor-pointer"
                 >
-                  <span class="font-display text-base sm:text-[17px] font-bold text-ink leading-snug">
+                  <span class="font-display text-[15px] sm:text-[17px] font-bold text-ink leading-snug">
                     {faq.question}
                   </span>
                   <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-surface font-display text-lg font-bold text-brand-blue">
@@ -54,7 +54,7 @@ import { withBase } from '../utils/url';
                 </button>
                 <div class="accordion-panel">
                   <div>
-                    <p class="px-6 pb-6 text-[15px] text-ink-muted leading-relaxed border-t border-border pt-4">
+                    <p class="px-4 pb-5 sm:px-6 sm:pb-6 text-[14.5px] sm:text-[15px] text-ink-muted leading-relaxed border-t border-border pt-3.5 sm:pt-4">
                       {faq.answer}
                     </p>
                   </div>
@@ -67,7 +67,7 @@ import { withBase } from '../utils/url';
 
       <!-- Right: Floating Dark Navy Quote Form Over Photo Bleed -->
       <div class="lg:col-span-6 lg:pl-8 reveal-on-scroll">
-        <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-7 sm:p-11 shadow-2xl">
+        <div class="rounded-[10px] bg-navy text-white border-t-4 border-brand-green p-6 sm:p-11 shadow-2xl">
           <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-green mb-2">
             Cotización Directa
           </p>
@@ -85,14 +85,14 @@ import { withBase } from '../utils/url';
                 type="text"
                 required
                 placeholder="Nombre completo *"
-                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
+                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
               />
               <input
                 name="company"
                 type="text"
                 required
                 placeholder="Empresa / Razón Social *"
-                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
+                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
               />
             </div>
 
@@ -102,12 +102,12 @@ import { withBase } from '../utils/url';
                 type="tel"
                 required
                 placeholder="Teléfono / Celular *"
-                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
+                class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none"
               />
               <select
                 name="service"
                 required
-                class="w-full rounded-[6px] border border-white/15 bg-[#102954] px-4 py-3.5 text-sm text-white focus:border-brand-green focus:outline-none"
+                class="w-full rounded-[6px] border border-white/15 bg-[#102954] px-4 py-3.5 text-base sm:text-sm text-white focus:border-brand-green focus:outline-none"
               >
                 <option value="Consulta general">Servicio de interés *</option>
                 {services.map((s) => (
@@ -121,7 +121,7 @@ import { withBase } from '../utils/url';
               rows="3"
               required
               placeholder="Tipo de residuo, volumen aproximado y distrito *"
-              class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none resize-none"
+              class="w-full rounded-[6px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-slate-400 focus:border-brand-green focus:bg-white/10 focus:outline-none resize-none"
             ></textarea>
 
             <div

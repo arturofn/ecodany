@@ -26,8 +26,8 @@ const { title, subtitle, eyebrow, breadcrumbs } = Astro.props;
   />
   <div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy/95 to-navy/85" aria-hidden="true"></div>
 
-  <div class="relative container-wide py-16 sm:py-20 lg:py-24">
-    <nav aria-label="Ruta de navegación" class="mb-6">
+  <div class="relative container-wide py-12 sm:py-20 lg:py-24">
+    <nav aria-label="Ruta de navegación" class="mb-4 sm:mb-6">
       <ol class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-300">
         {breadcrumbs.map((crumb, idx) => (
           <li class="inline-flex items-center gap-2">
@@ -49,10 +49,10 @@ const { title, subtitle, eyebrow, breadcrumbs } = Astro.props;
         {eyebrow}
       </p>
     )}
-    <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.08] max-w-4xl">
+    <h1 class="font-display text-[30px] sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.1] lg:leading-[1.08] max-w-4xl">
       {title}
     </h1>
-    <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+    <p class="mt-4 sm:mt-5 text-[15px] sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
       {subtitle}
     </p>
   </div>
